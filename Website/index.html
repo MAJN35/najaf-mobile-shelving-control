@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Shelving Control · Najaf Museum</title>
+<meta name="description" content="Upgrade of the museum's motorised archive shelving in Najaf: a new touch-screen interface, PC and phone control, an automatic aisle cycle and an API for the database program, all checked by the same PLC safety logic.">
+<meta name="theme-color" content="#0d1628">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ar" href="ar/index.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ar_IQ">
+<meta property="og:title" content="Mobile Shelving Control · Najaf Museum">
+<meta property="og:description" content="Touch screen, PC and phone control, an automatic aisle cycle and a database API for the museum's mobile archive shelving. The PLC has the final say on every move.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image:alt" content="Archive hall with navy columns and mobile shelving on both sides (visualisation)">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Najaf Museum · Mobile Shelving Control, back to top">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#16233f" stroke="#c49a45" stroke-opacity=".45" stroke-width="2"/><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+      <span class="brand__text"><span class="brand__name">Najaf Museum</span><span class="brand__sub">Mobile Shelving Control</span></span>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#interface">Interface</a>
+      <a href="#demo">Live demo</a>
+      <a href="#safety">Safety</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#api">API</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#plan">Plan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" data-hint="عربي · Arabic version available">
+      <span aria-current="true" lang="en">EN</span>
+      <a href="ar/index.html#top" data-lang-link="ar/index.html" hreflang="ar" lang="ar" title="العربية">عربي</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" id="top" data-spy aria-labelledby="hero-title">
+  <div class="hero__media">
+    <picture>
+      <source srcset="assets/img/archive-hall-navy-corridor.webp" type="image/webp">
+      <img src="assets/img/archive-hall-navy-corridor.jpg" alt="A long archive hall with navy columns and mobile shelving on both sides" width="1800" height="1004" fetchpriority="high">
+    </picture>
+  </div>
+  <span class="hero__caption">Visualisation</span>
+  <div class="hero__content wrap">
+    <div class="hero__mark reveal">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+      Najaf Museum · Mobile Shelving Control
+    </div>
+    <h1 id="hero-title" class="reveal" style="--d:.08s">Every aisle, under <em>calm, safe</em> control.</h1>
+    <p class="hero__sub reveal" style="--d:.16s">An upgrade for the museum's motorised archive shelving near the Holy Shrine of Imam Ali (AS): a redesigned touch screen, PC and phone control, an automatic aisle cycle and an API for the database program. Every command passes through the same PLC safety logic.</p>
+    <div class="hero__ctas reveal" style="--d:.24s">
+      <a class="btn btn--gold" href="#features">Explore features
+        <svg class="flip" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--ghost" href="#interface">See the interface</a>
+    </div>
+  </div>
+  <div class="facts">
+    <ul class="wrap">
+      <li><b>6</b><span>features</span></li>
+      <li><b>4</b><span>shelving groups (A–D)</span></li>
+      <li><b>3</b><span>languages: Arabic, Persian, English</span></li>
+      <li><b>12</b><span>working days on site</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. CHALLENGE & APPROACH -->
+<section class="section section--paper" id="challenge" data-spy aria-labelledby="challenge-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow reveal">The challenge &amp; our approach</span>
+      <h2 class="h2 reveal" id="challenge-title">Keep what works. Add what's missing.</h2>
+      <p class="lead reveal">The shelving already has reliable Delta DVP PLCs, relays, aisle sensors and red/green push buttons. What it lacks is visibility and reach: the current screen shows plain grey blocks, with no movement arrows and no sensor display, and nothing can be controlled from a desk or a phone.</p>
+      <p class="reveal">We keep the proven equipment and add control software on top, so the touch screen, the PC and the phone look and behave the same, in Arabic, Persian and English.</p>
+      <div class="keep-add">
+        <div class="panel reveal">
+          <h3><span class="tag">Keep</span> Existing equipment</h3>
+          <ul>
+            <li>Delta DVP PLCs and their wiring</li>
+            <li>Relay boards and carriage motors</li>
+            <li>Aisle sensors on every group</li>
+            <li>Red / green push buttons and hand wheel</li>
+            <li>Delta DOP 7" touch screens</li>
+          </ul>
+        </div>
+        <div class="panel panel--add reveal" style="--d:.1s">
+          <h3><span class="tag">Add</span> Control software</h3>
+          <ul>
+            <li>A new touch-screen interface</li>
+            <li>PC and Android phone control</li>
+            <li>An automatic aisle cycle</li>
+            <li>An HTTP/JSON API for the database program</li>
+            <li>An event log of every movement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="figure reveal" style="--d:.1s">
+      <picture>
+        <source srcset="assets/img/archive-shelves-manuscripts-closeup.webp" type="image/webp">
+        <img src="assets/img/archive-shelves-manuscripts-closeup.jpg" alt="Archive boxes and antique leather-bound manuscripts on a shelf" width="1200" height="1200" loading="lazy">
+      </picture>
+      <figcaption>What the shelving protects: manuscripts and archive boxes. Visualisation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. FEATURES -->
+<section class="section" id="features" data-spy aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Scope of work</span>
+      <h2 class="h2 reveal" id="features-title">Six features, one safety logic.</h2>
+      <p class="lead reveal">Whether a command comes from the touch screen, a push button, a PC, a phone, the automatic cycle or the database program, it is checked by the PLC in exactly the same way.</p>
+    </div>
+    <ol class="features">
+      <li class="feature reveal">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-1.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">01</span></div>
+        <h3>Touch screen: open / stop with live view</h3>
+        <p>Tap an aisle to open it, tap Stop to stop. Arrows show which carriages are moving and in which direction; a yellow light shows when an aisle sensor detects a person.</p>
+        <a class="feature__link" href="#demo">Try the live demo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.06s">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-2.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">02</span></div>
+        <h3>Red / green push buttons</h3>
+        <p>Green opens the aisle beside the button, red stops. Behaviour stays as staff know it, and every press now also shows on the touch screen and the PC.</p>
+        <a class="feature__link" href="#hardware">See the hardware <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.12s">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-3.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">03</span></div>
+        <h3>PC and phone control program</h3>
+        <p>All groups on one screen with the same open/stop, arrows and sensor lights, plus an event log showing the source of every move: screen, button, PC, phone, auto or API.</p>
+        <a class="feature__link" href="#interface" data-tab="pc">See the PC screens <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-4.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">04</span></div>
+        <h3>Automatic aisle cycle</h3>
+        <p>Choose the group, the starting aisle and the minutes per aisle. Start, pause and stop from the PC, phone or API. If an aisle is occupied, the cycle waits and resumes when it is clear.</p>
+        <a class="feature__link" href="#interface" data-tab="phone">See the cycle screens <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.06s">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-5.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">05</span></div>
+        <h3>API for the database program</h3>
+        <p>A local HTTP/JSON API: open, close or stop by group and aisle, read live status, and control the automatic cycle. Comes with a guide and a test page.</p>
+        <a class="feature__link" href="#api">Read the API <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.12s">
+        <div class="feature__top"><img class="feature__icon" src="assets/img/icons/feature-6.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">06</span></div>
+        <h3>New user interface</h3>
+        <p>A top view of the shelving row with the open aisle drawn as a real gap, clear status colours, large touch targets, Arabic / Persian / English with right-to-left layout, and a PIN-protected maintenance page.</p>
+        <a class="feature__link" href="#interface" data-tab="touch">See the touch screen <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. INTERFACE -->
+<section class="section section--paper" id="interface" data-spy aria-labelledby="interface-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Interface showcase</span>
+      <h2 class="h2 reveal" id="interface-title">One design language, on every screen.</h2>
+      <p class="lead reveal">The touch panel, the PC and the phone share the same top view, colours and controls, so staff learn it once. Click any screen to enlarge it.</p>
+    </div>
+    <figure class="reveal" style="margin:0">
+      <button class="opener zoom" type="button" data-full="assets/img/ui/device-mockups.png">
+        <picture>
+          <source srcset="assets/img/ui/device-mockups.webp" type="image/webp">
+          <img src="assets/img/ui/device-mockups.png" alt="The control software on a laptop, the 7-inch touch panel mounted on the shelving with green and red buttons, and an Android phone" width="1600" height="1000" loading="lazy">
+        </picture>
+      </button>
+      <figcaption class="sr-only">Laptop, touch panel and phone showing the same live view of the shelving.</figcaption>
+    </figure>
+
+    <div class="tabs reveal" role="tablist" id="ui-tabs" aria-label="Device">
+      <button class="tab" role="tab" id="tab-touch" data-name="touch" aria-selected="true" aria-controls="panel-touch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Touch screen</button>
+      <button class="tab" role="tab" id="tab-pc" data-name="pc" aria-selected="false" aria-controls="panel-pc" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>PC</button>
+      <button class="tab" role="tab" id="tab-phone" data-name="phone" aria-selected="false" aria-controls="panel-phone" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Phone</button>
+      <button class="tab" role="tab" id="tab-api" data-name="api" aria-selected="false" aria-controls="panel-api" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API</button>
+    </div>
+
+    <div class="tabpanel" id="panel-touch" role="tabpanel" aria-labelledby="tab-touch">
+      <div class="showcase showcase--hmi">
+        <figure class="shot">
+          <div class="seg" data-target="hmi-pic" role="group" aria-label="Screen language">
+            <button type="button" aria-pressed="true" data-src="assets/img/ui/hmi-group-a" data-alt="Touch screen for Group A in English: aisle 4 opening, carriages AK to AI moving right, sensor light on aisle 4">English</button>
+            <button type="button" aria-pressed="false" lang="ar" data-src="assets/img/ui/hmi-group-a-ar" data-alt="شاشة اللمس للمجموعة A باللغة العربية: الممر 4 قيد الفتح والعربات AK إلى AI تتحرك لليمين">العربية</button>
+          </div>
+          <button class="zoom frame-hmi" type="button" data-full="assets/img/ui/hmi-group-a.png">
+            <picture id="hmi-pic">
+              <source srcset="assets/img/ui/hmi-group-a.webp" type="image/webp">
+              <img src="assets/img/ui/hmi-group-a.png" alt="Touch screen for Group A in English: aisle 4 opening, carriages AK to AI moving right, sensor light on aisle 4" width="1600" height="960" loading="lazy">
+            </picture>
+          </button>
+          <figcaption><b>7" touch panel · Group A</b>Top view of the row: aisle 4 opening as a real gap, moving carriages in orange with arrows, the yellow sensor light on aisle 4, and the last event with its source.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-hmi" type="button">
+            <picture>
+              <source srcset="assets/img/ui/hmi-maintenance.webp" type="image/webp">
+              <img src="assets/img/ui/hmi-maintenance.png" alt="PIN-protected maintenance page showing live PLC inputs and outputs, remote lock and sensor test" width="1600" height="960" loading="lazy">
+            </picture>
+          </button>
+          <figcaption><b>Maintenance page (PIN protected)</b>Live PLC inputs and outputs, a local lock that switches off the automatic cycle and the API, sensor test and link diagnostics.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
+      <div class="showcase">
+        <figure class="shot span-2">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="assets/img/ui/pc-dashboard.webp" type="image/webp"><img src="assets/img/ui/pc-dashboard.png" alt="PC live page showing all four shelving groups with their live state and an event log" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>Live view · all groups</b>Groups A to D on one screen with the same open / stop, arrows and sensor lights as the touch panel, and the event log with source chips.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="assets/img/ui/pc-autocycle.webp" type="image/webp"><img src="assets/img/ui/pc-autocycle.png" alt="Automatic aisle cycle settings with group, start aisle and minutes per aisle; Group C waiting because an aisle is occupied" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>Automatic aisle cycle</b>Group, start aisle and minutes per aisle. Here Group C is waiting because aisle 5 is occupied.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="assets/img/ui/pc-eventlog.webp" type="image/webp"><img src="assets/img/ui/pc-eventlog.png" alt="Filterable event log with user names, sources and results such as accepted or rejected because the aisle is occupied" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>Event log</b>Who or what requested each move, and the result: accepted, queued, or rejected with a reason.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" hidden>
+      <div class="showcase showcase--phones">
+        <figure class="shot">
+          <button class="zoom frame-phone" type="button">
+            <picture><source srcset="assets/img/ui/phone-control.webp" type="image/webp"><img src="assets/img/ui/phone-control.png" alt="Android phone with group selector, compact row view, ten aisle buttons and a large stop button" width="780" height="1688" loading="lazy"></picture>
+          </button>
+          <figcaption><b>Control</b>Group selector, row view, aisle buttons, big Stop.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-phone" type="button">
+            <picture><source srcset="assets/img/ui/phone-autocycle.webp" type="image/webp"><img src="assets/img/ui/phone-autocycle.png" alt="Android phone showing the Group C automatic cycle running at aisle 5 with a progress ring and pause and stop buttons" width="780" height="1688" loading="lazy"></picture>
+          </button>
+          <figcaption><b>Automatic cycle</b>Progress, time left, Pause / Stop.</figcaption>
+        </figure>
+        <div class="shot-text">
+          <h3>Nothing to install</h3>
+          <p class="muted">The control software is a web application: its screens open in a browser on any PC, Android phone or tablet on the control network.</p>
+          <ul>
+            <li>Same top view and colours as the touch panel</li>
+            <li>Each staff member logs in with a PIN</li>
+            <li>Every command is logged with the user's name</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+      <div class="showcase">
+        <figure class="shot span-2">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="assets/img/ui/api-test-page.webp" type="image/webp"><img src="assets/img/ui/api-test-page.png" alt="API documentation and test page with the endpoint list, an example request and the 202 and 409 responses" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>API guide and test page</b>Endpoint list, a request you can send from the browser, example responses and API key management. <a href="#api">Read the API section</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="note-vis">UI screens are design concepts; final colours and Arabic / Persian labels are agreed with the museum before programming.</p>
+  </div>
+</section>
+
+<!-- 5. LIVE DEMO -->
+<section class="section section--navy" id="demo" data-spy aria-labelledby="demo-title">
+  <div class="wrap demo-wrap">
+    <div class="section-head" style="margin-bottom:8px">
+      <span class="eyebrow reveal">Interactive live demo</span>
+      <h2 class="h2 reveal" id="demo-title">Open an aisle. Then try to break the rules.</h2>
+      <p class="lead reveal">A simulation of Group A in your browser: 10 aisles, carriages AN to AF, seen from above. Tap an aisle number to open it, press STOP mid-move, or put a person in the open aisle and see the PLC refuse to close it.</p>
+    </div>
+
+    <div class="demo reveal" id="shelving-demo">
+      <div class="demo__bar">
+        <span class="t">Group A</span><span class="s">10 aisles · Manual mode</span>
+        <span class="demo__status" data-state="ready" role="status">Ready</span>
+      </div>
+      <div class="demo__body">
+        <div class="demo__live">
+          <div class="demo__legend">
+            <b>Live view</b>
+            <span class="demo__moving" style="color:#a8501a;font-weight:600"></span>
+            <span><i class="lg-move"></i>Moving</span>
+            <span><i class="lg-sensor"></i>Sensor: person</span>
+            <span><i class="lg-open"></i>Open aisle</span>
+          </div>
+          <div class="stage-scroll"><div class="stage" role="img" aria-label="Top view of Group A"></div></div>
+        </div>
+        <div class="demo__controls" role="group" aria-label="Aisle buttons">
+          <button class="aisle-btn" type="button" data-aisle="1"><small>Aisle</small><span>1</span></button>
+          <button class="aisle-btn" type="button" data-aisle="2"><small>Aisle</small><span>2</span></button>
+          <button class="aisle-btn" type="button" data-aisle="3"><small>Aisle</small><span>3</span></button>
+          <button class="aisle-btn" type="button" data-aisle="4"><small>Aisle</small><span>4</span></button>
+          <button class="aisle-btn" type="button" data-aisle="5"><small>Aisle</small><span>5</span></button>
+          <button class="aisle-btn" type="button" data-aisle="6"><small>Aisle</small><span>6</span></button>
+          <button class="aisle-btn" type="button" data-aisle="7"><small>Aisle</small><span>7</span></button>
+          <button class="aisle-btn" type="button" data-aisle="8"><small>Aisle</small><span>8</span></button>
+          <button class="aisle-btn" type="button" data-aisle="9"><small>Aisle</small><span>9</span></button>
+          <button class="aisle-btn" type="button" data-aisle="10"><small>Aisle</small><span>10</span></button>
+          <button class="stop-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#fff"/></svg>STOP</button>
+        </div>
+        <div class="demo__foot">
+          <button class="switch" type="button" role="switch" aria-checked="false"><span class="switch__track" aria-hidden="true"></span>Person in the open aisle</button>
+          <button class="reset-btn" type="button">Reset</button>
+          <span class="demo__hint">Orange = moving · arrow = direction · yellow light = sensor sees a person</span>
+        </div>
+        <div class="log">
+          <div class="log__head"><span>Event log</span><span>Source · Result</span></div>
+          <ol aria-live="polite" aria-relevant="additions" aria-label="Event log"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-notes">
+      <div class="reveal"><b>One movement at a time</b>A new request while carriages are moving is rejected with <code>group_busy</code>.</div>
+      <div class="reveal" style="--d:.06s"><b>Stop always wins</b>STOP halts every carriage immediately, from any screen, button or the API.</div>
+      <div class="reveal" style="--d:.12s"><b>The sensor has the final say</b>An occupied aisle is never closed: <code>aisle_occupied</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SAFETY -->
+<section class="section section--navy" id="safety" data-spy aria-labelledby="safety-title" style="padding-top:0">
+  <div class="wrap split split--rev">
+    <figure class="figure reveal">
+      <picture>
+        <source srcset="assets/img/open-aisle-lit-symmetric.webp" type="image/webp">
+        <img src="assets/img/open-aisle-lit-symmetric.jpg" alt="A single open aisle between two shelving carriages with a lit floor" width="1800" height="1004" loading="lazy">
+      </picture>
+      <figcaption>An open aisle is a place where people work. Visualisation.</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow reveal">Safety first</span>
+      <h2 class="h2 reveal" id="safety-title">Remote commands are requests. The PLC decides.</h2>
+      <p class="lead reveal">The PLC accepts a command only if the aisle sensors and interlocks allow it, exactly like a button press. These rules live in the PLC itself, not in the PC.</p>
+      <ol class="rules">
+        <li class="reveal"><b>No carriage moves into an aisle whose sensor detects a person;</b> the request waits or is rejected with a reason.</li>
+        <li class="reveal"><b>Stop always wins</b> over any open command, whether it comes from the screen, a red button, the PC, a phone or the API.</li>
+        <li class="reveal"><b>One movement per group at a time;</b> a new request during movement is queued or rejected.</li>
+        <li class="reveal"><b>If the PC or network is lost,</b> the touch screens and push buttons keep working normally, and the automatic cycle pauses.</li>
+        <li class="reveal"><b>Local lock for maintenance:</b> the automatic cycle and the API can be switched off from the touch screen.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mini-list">
+      <div class="reveal"><h3>Separate control network</h3>A password-protected WiFi network for the control system, not the visitors' WiFi.</div>
+      <div class="reveal" style="--d:.06s"><h3>Personal PINs</h3>Each staff member logs in with a PIN; every command is logged with the user's name.</div>
+      <div class="reveal" style="--d:.12s"><h3>Local only</h3>The database program uses an API key, and nothing is reachable from the internet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ARCHITECTURE -->
+<section class="section" id="architecture" data-spy aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="split section-head">
+      <div>
+        <span class="eyebrow reveal">How it fits together</span>
+        <h2 class="h2 reveal" id="arch-title">From each group's PLC to every screen.</h2>
+        <p class="lead reveal">A small control box talks to all groups at once, keeps the clock for the automatic cycle, serves the PC and phone screens and answers the database program. The PLCs keep the final say.</p>
+      </div>
+      <figure class="figure reveal" style="--d:.08s">
+        <picture><source srcset="assets/img/illustration-wireless-shelving-to-pc.webp" type="image/webp"><img src="assets/img/illustration-wireless-shelving-to-pc.jpg" alt="Illustration: mobile shelving connected over WiFi to a PC and server" width="1800" height="1004" loading="lazy"></picture>
+        <figcaption>No new cables with the WiFi option. Illustration.</figcaption>
+      </figure>
+    </div>
+    <ol class="flow reveal" aria-label="Signal path">
+      <li>Shelving group</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li class="plc">PLC · safety logic</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>Modbus gateway</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>Control box</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>PC · phone · API</li>
+    </ol>
+    <figure class="figure arch-diagram reveal">
+      <button class="zoom" type="button">
+        <picture><source srcset="assets/img/ui/architecture.webp" type="image/webp"><img src="assets/img/ui/architecture.png" alt="System diagram: each group has a touch screen, PLC safety logic, buttons, sensors, relays and motors, linked through a gateway and WiFi access point to the control box, which serves the PC, phone and database program" width="1600" height="900" loading="lazy"></picture>
+      </button>
+      <figcaption>System diagram: every group, its gateway, the control network and the control box. Click to enlarge.</figcaption>
+    </figure>
+
+    <div class="subhead reveal"><h3>Connection options</h3><span class="muted small">Hardware for 4 groups, estimated</span></div>
+    <div class="cards3">
+      <article class="option reveal">
+        <span class="option__k">Option 1</span>
+        <h4>Wired network</h4>
+        <div class="option__price">~$530</div>
+        <div class="option__feat">All 6 features</div>
+        <p>RS-485 to Ethernet gateway in each cabinet, network cable to the control box. PCs and phones join over the museum WiFi.</p>
+        <dl><dt>Limits</dt><dd>Most reliable, but needs cable between cabinets; drilling in the building may need approval.</dd></dl>
+      </article>
+      <article class="option option--rec reveal" style="--d:.06s">
+        <span class="option__badge">Recommended</span>
+        <span class="option__k">Option 2</span>
+        <h4>WiFi</h4>
+        <div class="option__price">~$440</div>
+        <div class="option__feat">All 6 features</div>
+        <p>RS-485 to WiFi gateway in each cabinet and one WiFi access point. Staff phones, tablets and PCs join the control WiFi.</p>
+        <dl><dt>Limits</dt><dd>No new cables. Signal to each cabinet is tested on Day 1; a weak group falls back to a cable.</dd></dl>
+      </article>
+      <article class="option reveal" style="--d:.12s">
+        <span class="option__k">Option 3</span>
+        <h4>Bluetooth + Android phone</h4>
+        <div class="option__price">~$160</div>
+        <div class="option__feat">Features 1, 2, 6 + phone open / stop</div>
+        <p>Bluetooth serial module in each cabinet. An Android app on a phone or tablet connects directly to one group.</p>
+        <dl><dt>Limits</dt><dd>Range about 10 m, one phone per group at a time. No PC screen and no API; the automatic cycle runs only while the app is open.</dd></dl>
+      </article>
+    </div>
+    <p class="fine">The PLC has one free port, so each group uses one option, not two at once. If the new Delta screens support Ethernet pass-through to the PLC, the gateways can be dropped. Each group beyond four adds one gateway (about $30).</p>
+
+    <div class="subhead reveal" style="margin-top:64px"><h3>Where the control software runs</h3><span class="muted small">It must stay switched on</span></div>
+    <div class="boxes" style="margin-top:0">
+      <div class="box box--rec reveal"><h4>Small control box in the cabinet</h4><span class="p">~$150</span><p>Recommended. Raspberry Pi 5 class, DIN-rail case, SSD. No screen or keyboard, so nobody switches it off by mistake; runs on the cabinet UPS.</p></div>
+      <div class="box reveal" style="--d:.06s"><h4>The museum's existing PC</h4><span class="p">$0</span><p>Cheapest, but everything remote stops when that PC is shut down or restarts for updates.</p></div>
+      <div class="box reveal" style="--d:.12s"><h4>New mini PC with Windows</h4><span class="p">~$450</span><p>Only if the museum wants a dedicated control desk with its own monitor.</p></div>
+    </div>
+    <p class="fine">If the control box is off, the touch screens and push buttons still work; only the PC / phone screens, the automatic cycle and the API pause.</p>
+  </div>
+</section>
+
+<!-- 8. API -->
+<section class="section section--paper" id="api" data-spy aria-labelledby="api-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">API for the database program</span>
+      <h2 class="h2 reveal" id="api-title">Plain HTTP and JSON. Any language can call it.</h2>
+      <p class="lead reveal">The museum's database program can open, close or stop an aisle, read the live status and run the automatic cycle. Its commands pass the same PLC safety checks as everyone else's.</p>
+    </div>
+    <div class="api-grid">
+      <div class="reveal">
+        <p class="base"><span>Base address</span><code dir="ltr">http://&lt;control-box&gt;:8080/api/v1</code><span>Header</span><code dir="ltr">X-API-Key: &lt;your-key&gt;</code></p>
+        <table class="endpoints">
+          <thead><tr><th scope="col">Request</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><td dir="ltr"><span class="m m--post">POST</span><code>/aisles/command</code></td><td>Open, close or stop an aisle by group name and aisle number</td></tr>
+            <tr><td dir="ltr"><span class="m m--get">GET</span><code>/groups</code></td><td>List groups and their number of aisles</td></tr>
+            <tr><td dir="ltr"><span class="m m--get">GET</span><code>/groups/{group}/status</code></td><td>Open aisle, moving carriages and direction, sensor lights, mode</td></tr>
+            <tr><td dir="ltr"><span class="m m--post">POST</span><code>/autocycle</code></td><td>Start the automatic cycle: group, start aisle, minutes per aisle</td></tr>
+            <tr><td dir="ltr"><span class="m m--del">DELETE</span><code>/autocycle/{group}</code></td><td>Stop the automatic cycle</td></tr>
+            <tr><td dir="ltr"><span class="m m--get">GET</span><code>/events</code></td><td>Movement log, filtered by date and group</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code reveal" style="--d:.08s">
+        <div class="code__bar" role="tablist" aria-label="Code example">
+          <button class="code__tab" role="tab" id="ct-req" aria-selected="true" aria-controls="code-req">Request</button>
+          <button class="code__tab" role="tab" id="ct-202" aria-selected="false" aria-controls="code-202" tabindex="-1">202 Accepted</button>
+          <button class="code__tab" role="tab" id="ct-409" aria-selected="false" aria-controls="code-409" tabindex="-1">409 Conflict</button>
+          <button class="copy" type="button" data-done="Copied"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="copy__label">Copy</span></button>
+        </div>
+<pre id="code-req" role="tabpanel" aria-labelledby="ct-req" dir="ltr" tabindex="0"><span class="tok-h">POST</span> /api/v1/aisles/command
+<span class="tok-k">X-API-Key</span>: &lt;your-key&gt;
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"group"</span>: <span class="tok-s">"A"</span>,
+  <span class="tok-k">"aisle"</span>: <span class="tok-n">3</span>,
+  <span class="tok-k">"action"</span>: <span class="tok-s">"open"</span>
+}
+<span class="tok-c"># action: open | close | stop</span></pre>
+<pre id="code-202" role="tabpanel" aria-labelledby="ct-202" dir="ltr" tabindex="0" hidden><span class="status-line status-ok">HTTP/1.1 202 Accepted</span>
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"accepted"</span>: <span class="tok-n">true</span>,
+  <span class="tok-k">"commandId"</span>: <span class="tok-n">1042</span>
+}
+<span class="tok-c"># The PLC has accepted the request; follow progress</span>
+<span class="tok-c"># with GET /api/v1/groups/A/status</span></pre>
+<pre id="code-409" role="tabpanel" aria-labelledby="ct-409" dir="ltr" tabindex="0" hidden><span class="status-line status-no">HTTP/1.1 409 Conflict</span>
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"accepted"</span>: <span class="tok-n">false</span>,
+  <span class="tok-k">"reason"</span>: <span class="tok-s">"aisle_occupied"</span>
+}
+<span class="tok-c"># A sensor sees a person: the PLC refuses to move.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. HARDWARE -->
+<section class="section" id="hardware" data-spy aria-labelledby="hw-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Hardware</span>
+      <h2 class="h2 reveal" id="hw-title">Small additions, mounted where they belong.</h2>
+      <p class="lead reveal">The existing Delta DVP PLCs (DVP-14SS2), relay boards and Delta DOP 7" screens stay in place. We add one gateway per cabinet, a WiFi access point and a compact control box.</p>
+    </div>
+    <div class="hw">
+      <figure class="figure reveal">
+        <picture><source srcset="assets/img/control-cabinet-plc-wifi-gateway.webp" type="image/webp"><img src="assets/img/control-cabinet-plc-wifi-gateway.jpg" alt="Control cabinet with a PLC and a WiFi gateway on a DIN rail" width="1200" height="1200" loading="lazy"></picture>
+        <h3>In the cabinet</h3>
+        <p>The PLC keeps its safety logic. A small RS-485 gateway on the DIN rail links it to the control network.</p>
+        <figcaption>Visualisation.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d:.06s">
+        <picture><source srcset="assets/img/hmi-panel-on-shelving.webp" type="image/webp"><img src="assets/img/hmi-panel-on-shelving.jpg" alt="Touch panel with green and red push buttons mounted on the end of a shelving carriage" width="1800" height="1004" loading="lazy"></picture>
+        <h3>On the shelving</h3>
+        <p>The 7" touch panel gets the new interface; the red and green buttons work as before and now report every press.</p>
+        <figcaption>Visualisation.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d:.12s">
+        <picture><source srcset="assets/img/control-desk-overlooking-archive.webp" type="image/webp"><img src="assets/img/control-desk-overlooking-archive.jpg" alt="A desk PC running the control program, with the archive visible behind glass" width="1800" height="1004" loading="lazy"></picture>
+        <h3>At the desk</h3>
+        <p>Any PC, Android phone or tablet on the control network opens the control screens in a browser.</p>
+        <figcaption>Visualisation.</figcaption>
+      </figure>
+    </div>
+    <ul class="hw-list">
+      <li class="reveal"><b>WiFi Modbus gateway</b>RS-485 to WiFi, one per group</li>
+      <li class="reveal"><b>WiFi access point</b>For the separate control network</li>
+      <li class="reveal"><b>Control box</b>Raspberry Pi 5 class, DIN-rail, SSD</li>
+      <li class="reveal"><b>UPS 650 VA</b>Keeps the control box running</li>
+      <li class="reveal"><b>Cabling</b>Cable and connectors inside the cabinets</li>
+    </ul>
+    <p class="fine">WiFi option, 4 groups: about $440 in total. Hardware is bought by the museum or ordered at cost.</p>
+  </div>
+</section>
+
+<!-- 10. PLAN -->
+<section class="section section--sand" id="plan" data-spy aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Delivery plan</span>
+      <h2 class="h2 reveal" id="plan-title">One trip. Twelve working days on site.</h2>
+      <p class="lead reveal">Two engineers (PLC / HMI and software) build and test directly on the real equipment, six days a week. Before travel, the screen templates and the control software base are prepared remotely.</p>
+    </div>
+    <div class="timeline reveal" role="table" aria-label="Two-week plan">
+      <div class="tl-row tl-row--head" role="row">
+        <div class="tl-label" role="columnheader">Work package</div>
+        <div class="tl-grid" role="presentation"><span>Before</span><span>D1</span><span>D2</span><span>D3</span><span>D4</span><span>D5</span><span>D6</span><span>D7</span><span>D8</span><span>D9</span><span>D10</span><span>D11</span><span>D12</span></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">Remote preparation<small>A 1 day · B 4 days, before travel</small></div>
+        <div class="tl-grid" role="cell" aria-label="Before travel"><i class="tl-bar tl-bar--prep" style="grid-column:1 / 2"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">Backup, I/O map, UI approval<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="Days 1 to 2"><i class="tl-bar tl-bar--ab" style="grid-column:2 / 4"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">PLC logic + new touch screens<small>Engineer A</small></div>
+        <div class="tl-grid" role="cell" aria-label="Days 3 to 8"><i class="tl-bar tl-bar--a" style="grid-column:4 / 10"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">Web screens, auto cycle, API<small>Engineer B</small></div>
+        <div class="tl-grid" role="cell" aria-label="Days 2 to 8"><i class="tl-bar tl-bar--b" style="grid-column:3 / 10"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">Install and test all groups<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="Days 9 to 11"><i class="tl-bar tl-bar--ab" style="grid-column:10 / 13"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">Training and handover<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="Day 12"><i class="tl-bar tl-bar--final" style="grid-column:13 / 14"></i></div>
+      </div>
+      <div class="tl-legend" aria-hidden="true">
+        <span><i class="tl-bar--prep"></i>Remote</span><span><i class="tl-bar--ab"></i>Both engineers</span><span><i class="tl-bar--a"></i>Engineer A</span><span><i class="tl-bar--b"></i>Engineer B</span>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="reveal">
+        <h3>Two weeks is possible if…</h3>
+        <ol class="conditions">
+          <li>Before travel, the museum sends the PLC and HMI program files (or a remote session to a laptop on one PLC) and confirms the number of groups.</li>
+          <li>The PLC and HMI programs are not password-locked. If they are, add 3–5 days.</li>
+          <li>The control box, gateways and WiFi access point (or cable) are on site on Day 1.</li>
+          <li>The new screen design is approved by the end of Day 2; later changes go into a second phase.</li>
+          <li>Access 6 days a week, including evenings outside visiting hours, with one staff member for testing.</li>
+        </ol>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <h3>After handover</h3>
+        <p class="muted">Two weeks of trial run with remote support. To fit the schedule, a short Arabic / Persian / English quick guide replaces a full manual, and all six features stay in scope.</p>
+        <figure class="figure" style="margin-top:24px">
+          <picture><source srcset="assets/img/archive-corridor-portrait-dark.webp" type="image/webp"><img src="assets/img/archive-corridor-portrait-dark.jpg" alt="A quiet archive corridor with warm light on the floor" width="1004" height="1800" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></picture>
+          <figcaption>Visualisation.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. DELIVERABLES, SUPPORT, FAQ -->
+<section class="section section--paper" id="deliverables" data-spy aria-labelledby="del-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Deliverables &amp; support</span>
+      <h2 class="h2 reveal" id="del-title">Everything handed over, nothing locked in.</h2>
+    </div>
+    <ul class="deliver">
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Source code</b><span>Control software, web screens and API.</span></div></li>
+      <li class="reveal" style="--d:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h4M7 13h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>Updated PLC / HMI programs</b><span>For every group, with backups of the originals.</span></div></li>
+      <li class="reveal" style="--d:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>Quick guide</b><span>In Arabic, Persian and English.</span></div></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>API guide</b><span>With a browser test page.</span></div></li>
+      <li class="reveal" style="--d:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>I/O list</b><span>Every PLC input and output, documented.</span></div></li>
+      <li class="reveal" style="--d:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Program backups</b><span>Of all PLC, HMI and control software.</span></div></li>
+    </ul>
+    <div class="support">
+      <div class="reveal"><b>2 weeks</b>Trial-run support after handover, by remote access.</div>
+      <div class="reveal" style="--d:.06s"><b>3 months</b>Correction of software defects, by remote access.</div>
+      <div class="reveal" style="--d:.12s"><b>First integration</b>Help connecting the museum's database program to the API.</div>
+    </div>
+
+    <div id="faq" data-spy>
+      <div class="section-head" style="margin-bottom:16px">
+        <span class="eyebrow reveal">FAQ</span>
+        <h2 class="h2 reveal">Questions we expect.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Do we need new PLCs, sensors or motors?</summary>
+          <div class="ans"><p>No. We assume the existing aisle sensors and push buttons already work and are wired to the PLC inputs, and that motors, carriages and wiring are in good condition. If repairs or new sensors turn out to be needed, they are quoted separately.</p></div>
+        </details>
+        <details>
+          <summary>What happens if the PC or the network fails?</summary>
+          <div class="ans"><p>The touch screens and push buttons keep working normally, because the safety logic runs in each PLC. Only the PC / phone screens, the automatic cycle and the API pause until the connection is back.</p></div>
+        </details>
+        <details>
+          <summary>Can someone close an aisle on a person from a phone or the database?</summary>
+          <div class="ans"><p>No. Every remote command is a request. The PLC accepts it only if the aisle sensors and interlocks allow it, and replies with a reason such as <code>aisle_occupied</code> when they don't.</p></div>
+        </details>
+        <details>
+          <summary>How many shelving groups are covered?</summary>
+          <div class="ans"><p>We assume four groups, A to D (group A has 10 aisles, group D has 5). The number is confirmed before travel; each group beyond four adds one gateway, about $30.</p></div>
+        </details>
+        <details>
+          <summary>Is the system reachable from the internet?</summary>
+          <div class="ans"><p>No. Everything runs on the museum's local network, on a separate password-protected control WiFi. Staff log in with a PIN and the database program uses an API key.</p></div>
+        </details>
+        <details>
+          <summary>What does the museum need to provide?</summary>
+          <div class="ans"><p>Power and a place for the control box, permission for a separate control WiFi (or a LAN connection for the wired option), at least one Android phone or tablet for staff, and the database program itself. We provide the API, its guide and help with the first integration.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 12. FOOTER -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#16233f" stroke="#c49a45" stroke-opacity=".45" stroke-width="2"/><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+          <span class="brand__text"><span class="brand__name">Najaf Museum</span><span class="brand__sub">Mobile Shelving Control</span></span>
+        </a>
+        <p style="margin-top:18px;max-width:46ch">Upgrade of the museum's motorised mobile archive shelving in Najaf, near the Holy Shrine of Imam Ali (AS).</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Sections</h2>
+        <ul>
+          <li><a href="#challenge">Approach</a></li><li><a href="#features">Features</a></li><li><a href="#interface">Interface</a></li><li><a href="#demo">Live demo</a></li>
+          <li><a href="#safety">Safety</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#api">API</a></li><li><a href="#hardware">Hardware</a></li>
+          <li><a href="#plan">Plan</a></li><li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p>Project contact details will be added here.</p>
+        <div class="lang-switch">
+          <span aria-current="true" lang="en">EN</span>
+          <a href="ar/index.html#top" data-lang-link="ar/index.html" hreflang="ar" lang="ar">عربي</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Images are visualisations; UI screens are design concepts.</span>
+      <span>Delta DVP / DOP are named only as the installed hardware models.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+  <figure><img src="data:," alt=""><figcaption></figcaption></figure>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

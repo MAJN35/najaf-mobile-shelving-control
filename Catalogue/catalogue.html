@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile Shelving Control System · Product Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 0; }
+:root{
+  --navy:#16233f; --deep:#0d1628; --gold:#c49a45; --gold-soft:#f3e9d4; --ivory:#faf8f3;
+  --ink:#1d232b; --muted:#5b6573; --line:#d9dee5; --soft:#f3f5f8;
+  --orange:#e07a2f; --yellow:#f2c230; --red:#c8372d; --green:#2f9e5b;
+  --mx:18mm;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:Inter,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);font-size:9.4pt;line-height:1.55;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"ss01","cv11";}
+.ar{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--ivory);
+  page-break-after:always;break-after:page;margin:0 auto}
+.page:last-child{page-break-after:auto;break-after:auto}
+@media screen{ .page{margin:0 auto 0} }
+.dark{background:var(--deep);color:#e9edf5}
+.bleed{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.bleed img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0}
+.viz{position:absolute;right:5mm;bottom:4mm;font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);
+  background:rgba(13,22,40,.45);padding:.6mm 2mm;border-radius:1mm}
+.inner{position:absolute;left:var(--mx);right:var(--mx)}
+/* type */
+.kicker{font-size:7.2pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:3mm}
+.kicker::before{content:"";width:8mm;height:.35mm;background:var(--gold);display:block}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;color:var(--navy)}
+.dark h1,.dark h2,.dark h3{color:#fff}
+h2{font-size:25pt;margin:3mm 0 4mm}
+h3{font-size:11pt;letter-spacing:-.005em;margin-bottom:1.5mm}
+.lead{font-size:11.2pt;line-height:1.5;color:#2d3644;font-weight:400}
+.dark .lead{color:#c9d2e2}
+p+p{margin-top:2.4mm}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+b,strong{font-weight:600}
+/* footer */
+.foot{position:absolute;left:var(--mx);right:var(--mx);bottom:9mm;display:flex;justify-content:space-between;align-items:center;
+  font-size:6.8pt;letter-spacing:.06em;color:var(--muted);border-top:.25mm solid var(--line);padding-top:2.4mm}
+.foot .pn{font-weight:700;color:var(--navy);font-size:8pt;letter-spacing:0}
+.foot .mid{text-transform:uppercase;letter-spacing:.16em}
+.dark .foot{border-color:rgba(255,255,255,.14);color:#8f9bb3}
+.dark .foot .pn{color:var(--gold)}
+/* wordmark */
+.wm{display:flex;align-items:center;gap:3mm;font-weight:600;font-size:8.6pt;letter-spacing:.02em}
+.wm svg{width:11mm;height:8mm}
+.wm span em{font-style:normal;color:var(--gold);padding:0 .8mm}
+/* lists */
+ul.ticks{list-style:none}
+ul.ticks li{position:relative;padding-left:5.5mm;margin:1.6mm 0}
+ul.ticks li::before{content:"";position:absolute;left:0;top:1.9mm;width:2.6mm;height:.4mm;background:var(--gold)}
+/* frames */
+.panel{background:#1b2029;border-radius:3.2mm;padding:2.4mm;box-shadow:0 5mm 12mm rgba(13,22,40,.22),inset 0 0 0 .3mm #2c3340}
+.panel img{display:block;width:100%;border-radius:1mm}
+.browser{background:#fff;border-radius:2.6mm;overflow:hidden;box-shadow:0 5mm 14mm rgba(13,22,40,.18);border:.25mm solid #d6dbe3}
+.browser .bar{height:6mm;background:#eef1f5;display:flex;align-items:center;gap:1.3mm;padding:0 3mm;border-bottom:.25mm solid #dde2e9}
+.browser .bar i{width:1.8mm;height:1.8mm;border-radius:50%;background:#cfd5de;display:block}
+.browser .bar u{text-decoration:none;margin-left:4mm;flex:1;max-width:70mm;height:3.6mm;border-radius:1.8mm;background:#fff;font-size:5.6pt;color:#7a8494;
+  display:flex;align-items:center;padding-left:2.4mm;letter-spacing:.02em}
+.browser img{display:block;width:100%}
+.phone{background:#0d1628;border-radius:7mm;padding:2mm;box-shadow:0 6mm 14mm rgba(13,22,40,.3),inset 0 0 0 .35mm #33415e}
+.phone img{display:block;width:100%;border-radius:5.2mm}
+.cap{font-size:7pt;color:var(--muted);margin-top:2.6mm;line-height:1.45}
+.cap b{color:var(--navy)}
+.dark .cap{color:#8f9bb3}.dark .cap b{color:#fff}
+/* feature header */
+.fhead{display:grid;grid-template-columns:24mm 1fr;gap:6mm;align-items:center}
+.ficon{width:24mm;height:24mm;border-radius:4mm;background:#fff;box-shadow:0 0 0 .25mm var(--line);display:grid;place-items:center;overflow:hidden}
+.ficon img{width:21mm;height:21mm;mix-blend-mode:multiply}
+.fnum{position:absolute;font-weight:800;font-size:92pt;line-height:.8;letter-spacing:-.05em;color:rgba(255,255,255,.92)}
+.fnum small{display:block;font-size:7pt;letter-spacing:.24em;font-weight:600;color:var(--gold);margin-bottom:3mm;text-transform:uppercase}
+.fhead h2{margin:1.5mm 0 0;font-size:21pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.chip{display:inline-flex;align-items:center;gap:1.2mm;font-size:6.6pt;font-weight:600;border-radius:5mm;padding:.5mm 2.2mm;margin:0 .8mm .8mm 0;border:.25mm solid}
+.dot{width:2mm;height:2mm;border-radius:50%;display:inline-block}
+/* cards */
+.card{background:#fff;border-radius:3.2mm;padding:5mm;box-shadow:0 0 0 .25mm var(--line)}
+.dark .card{background:rgba(255,255,255,.04);box-shadow:0 0 0 .25mm rgba(255,255,255,.12)}
+table{border-collapse:collapse;width:100%;font-size:8.2pt}
+th{font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:2mm 2.5mm;border-bottom:.35mm solid var(--navy)}
+td{padding:2.3mm 2.5mm;border-bottom:.25mm solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+code,.mono{font-family:"JetBrains Mono",Menlo,monospace;font-size:7.6pt}
+pre{font-family:"JetBrains Mono",Menlo,monospace;font-size:7.4pt;line-height:1.55;background:var(--deep);color:#dfe6f2;border-radius:2.6mm;padding:4mm 4.5mm;white-space:pre}
+pre .k{color:#e6c27a}.pre-c{color:#7d8aa3}
+.badge{display:inline-block;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.6mm 2.2mm;border-radius:1mm}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 44 32">
+    <rect x="0" y="2" width="4.2" height="28" rx="1"/><rect x="6.6" y="2" width="4.2" height="28" rx="1"/><rect x="13.2" y="2" width="4.2" height="28" rx="1"/>
+    <rect x="26.6" y="2" width="4.2" height="28" rx="1"/><rect x="33.2" y="2" width="4.2" height="28" rx="1"/><rect x="39.8" y="2" width="4.2" height="28" rx="1"/>
+    <rect x="19.6" y="29" width="4.8" height="1.6" rx=".8" fill="#c49a45"/>
+  </symbol>
+</svg>
+
+<!-- ============ 1 COVER ============ -->
+<section class="page dark" id="p1">
+  <div class="bleed" style="height:297mm"><img src="assets/archive-corridor-portrait-dark.jpg" alt=""></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(13,22,40,.78) 0%,rgba(13,22,40,.15) 26%,rgba(13,22,40,.10) 44%,rgba(13,22,40,.82) 68%,#0d1628 92%)"></div>
+  <div class="inner" style="top:16mm;display:flex;justify-content:space-between;align-items:center;color:#fff">
+    <div class="wm"><svg style="color:#fff"><use href="#mark"/></svg><span>Najaf Museum<em>·</em>Mobile Shelving Control</span></div>
+    <div style="font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)">Product catalogue</div>
+  </div>
+  <div class="inner" style="bottom:24mm">
+    <div class="kicker">Control system upgrade · 2026</div>
+    <h1 style="font-size:46pt;line-height:.98;margin:6mm 0 5mm;letter-spacing:-.035em">Mobile Shelving<br>Control System</h1>
+    <div class="ar" style="font-size:21pt;font-weight:500;color:var(--gold);text-align:left;direction:rtl;display:block;margin-bottom:7mm">
+      <span style="display:inline-block">نظام التحكّم بالرفوف المتحرّكة</span></div>
+    <p style="font-size:11pt;line-height:1.5;color:#cdd5e3;max-width:128mm;font-weight:300">
+      A new touch screen, red/green push buttons, PC and phone control, an automatic aisle cycle and an API for the database program — every command checked by the same PLC safety logic.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14mm;padding-top:4mm;border-top:.25mm solid rgba(255,255,255,.18)">
+      <div style="font-size:9pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase">Najaf <span class="gold">·</span> 2026</div>
+      <div style="display:flex;gap:7mm;font-size:7pt;color:#9aa6bd;letter-spacing:.08em">
+        <span><b style="color:#fff;font-size:11pt">6</b>&nbsp; features</span>
+        <span><b style="color:#fff;font-size:11pt">3</b>&nbsp; languages</span>
+        <span><b style="color:#fff;font-size:11pt">1</b>&nbsp; safety logic</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:5mm;top:150mm;writing-mode:vertical-rl;font-size:5.8pt;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55)">Visualisation</div>
+</section>
+
+<!-- ============ 2 INTRODUCTION ============ -->
+<section class="page" id="p2">
+  <div class="bleed" style="height:118mm"><img src="assets/archive-shelves-manuscripts-closeup.jpg" alt="" style="object-position:50% 55%"><span class="viz">Visualisation</span></div>
+  <div class="inner" style="top:130mm">
+    <div class="kicker">Introduction</div>
+    <h2 style="max-width:160mm">Built for the collections it protects.</h2>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:10mm;margin-top:2mm">
+      <div>
+        <p class="lead">An upgrade of the motorised compact archive shelving in a museum in Najaf, near the Holy Shrine of Imam Ali (AS).</p>
+        <p style="margin-top:3.5mm">We keep the existing Delta DVP PLCs, relays, aisle sensors and red/green push buttons, and add control software that does everything the touch screen does from a PC or an Android phone — plus an automatic aisle cycle and an API for the museum's database program.</p>
+        <p>The touch-screen interface is redesigned at the same time, so the panel, the PC and the phone look and behave the same, in Arabic, Persian and English.</p>
+      </div>
+      <div>
+        <div style="font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:2mm">Inside</div>
+        <table style="font-size:8pt">
+          <tr><td>Safety first</td><td class="n muted">03</td></tr>
+          <tr><td>Six features</td><td class="n muted">04–09</td></tr>
+          <tr><td>System architecture</td><td class="n muted">10</td></tr>
+          <tr><td>Connection &amp; control box options</td><td class="n muted">11</td></tr>
+          <tr><td>API for the database program</td><td class="n muted">12</td></tr>
+          <tr><td>Two weeks on site</td><td class="n muted">13</td></tr>
+          <tr><td style="border:0">Deliverables &amp; support</td><td class="n muted" style="border:0">14</td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);margin-top:9mm;border-top:.35mm solid var(--navy)">
+      <div class="fact"><b>6</b><span>features, one safety logic</span></div>
+      <div class="fact"><b>4</b><span>shelving groups, A – D</span></div>
+      <div class="fact"><b>3</b><span>languages · AR · FA · EN</span></div>
+      <div class="fact"><b>12</b><span>working days on site</span></div>
+      <div class="fact"><b>2</b><span>engineers · PLC/HMI + software</span></div>
+    </div>
+  </div>
+  <style>.fact{padding:4mm 3mm 0 0}.fact b{display:block;font-size:26pt;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1}.fact span{display:block;font-size:7.2pt;color:var(--muted);margin-top:1.6mm;line-height:1.35}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Introduction</span><span class="pn">02</span></div>
+</section>
+
+<!-- ============ 3 SAFETY ============ -->
+<section class="page dark" id="p3">
+  <div class="bleed" style="height:128mm"><img src="assets/open-aisle-lit-symmetric.jpg" alt=""><div class="shade" style="background:linear-gradient(180deg,rgba(13,22,40,.1) 45%,#0d1628 100%)"></div><span class="viz" style="bottom:auto;top:5mm">Visualisation</span></div>
+  <div class="inner" style="top:112mm">
+    <div class="kicker">Safety first</div>
+    <h2 style="font-size:28pt;margin-top:4mm">The PLC has the final say.</h2>
+    <p class="lead" style="max-width:150mm">Every command — touch screen, red/green button, PC, phone, automatic cycle or API — passes through the same safety logic in the PLC. <span style="color:#fff">A carriage never moves into an aisle where the sensor sees a person.</span></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:8mm">
+      <div class="card rule"><b>01</b><div><h3>Person in the aisle</h3>No carriage moves into an aisle whose sensor detects a person. The request waits or is rejected with a reason.</div></div>
+      <div class="card rule"><b>02</b><div><h3>Stop always wins</h3>Stop — from the screen, red button, PC, phone or API — always wins over any open command.</div></div>
+      <div class="card rule"><b>03</b><div><h3>One movement per group</h3>Only one movement per group at a time; a new request during movement is queued or rejected.</div></div>
+      <div class="card rule"><b>04</b><div><h3>Network lost? Still works.</h3>If the PC or network is lost, the touch screen and push buttons keep working normally, and the automatic cycle pauses.</div></div>
+      <div class="card rule" style="grid-column:1 / span 2"><b>05</b><div><h3>Local lock for maintenance</h3>The automatic cycle and API can be switched off from the touch screen. Remote commands are only <i>requests</i>: the PLC accepts them only if the aisle sensors and interlocks allow, exactly like a button press.</div></div>
+    </div>
+  </div>
+  <style>.rule{display:grid;grid-template-columns:11mm 1fr;gap:2mm;font-size:8.4pt;color:#b8c3d6;padding:4.5mm 5mm}.rule>b{font-size:15pt;color:var(--gold);font-weight:700;line-height:1}.rule h3{font-size:10pt;margin-bottom:1mm}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Safety</span><span class="pn">03</span></div>
+</section>
+
+<!-- ============ 4 FEATURE 1 ============ -->
+<section class="page" id="p4">
+  <div class="bleed" style="height:92mm"><img src="assets/hmi-panel-on-shelving.jpg" alt="" style="object-position:50% 40%"><div class="shade" style="background:linear-gradient(90deg,rgba(13,22,40,.75) 0%,rgba(13,22,40,0) 45%)"></div><span class="viz">Visualisation</span></div>
+  <div class="fnum" style="left:var(--mx);top:52mm"><small>Feature</small>01</div>
+  <div class="inner" style="top:102mm">
+    <div class="fhead"><div class="ficon"><img src="assets/icon-1.jpg" alt=""></div>
+      <div><div class="kicker">Feature 01 / 06</div><h2>Touch screen: open / stop with live view</h2></div></div>
+    <div class="cols" style="margin-top:6mm">
+      <p class="lead" style="font-size:10.4pt">Tap an aisle to open it, tap Stop to stop. Arrows on each carriage show which carriages are moving and in which direction. A light on each aisle shows when its sensor detects a person.</p>
+      <ul class="ticks">
+        <li>Orange carriage with arrow = moving, and which way</li>
+        <li>Yellow light = aisle sensor sees a person</li>
+        <li>Large aisle buttons 1–10 and a big red STOP</li>
+        <li>Last event bar: what happened, and who asked</li>
+      </ul>
+    </div>
+    <div style="margin:7mm auto 0;width:150mm"><div class="panel"><img src="assets/ui-hmi-group-a.png" alt=""></div>
+      <div class="cap"><b>7" touch panel, Group A.</b> Aisle 4 is opening as a real gap; carriages AK–AI move right; the sensor on aisle 4 sees a person. Design concept.</div></div>
+  </div>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Feature 01 · Touch screen</span><span class="pn">04</span></div>
+</section>
+
+<!-- ============ 5 FEATURE 2 ============ -->
+<section class="page" id="p5">
+  <div class="bleed" style="height:297mm;width:78mm;left:auto;right:0"><img src="assets/hmi-panel-on-shelving.jpg" alt="" style="object-position:77% 50%"><span class="viz">Visualisation</span></div>
+  <div class="inner" style="top:18mm;right:90mm">
+    <div class="fhead" style="grid-template-columns:22mm 1fr;gap:5mm"><div class="ficon" style="width:22mm;height:22mm"><img src="assets/icon-2.jpg" alt="" style="width:19mm;height:19mm"></div>
+      <div><div class="kicker">Feature 02 / 06</div></div></div>
+    <h2 style="font-size:24pt;margin-top:6mm">Red / green push buttons</h2>
+    <p class="lead">Green opens the aisle next to the button, red stops. Behaviour matches the existing installation, and every press also shows on the touch screen and the PC.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:8mm">
+      <div class="card btncard"><span class="pb" style="--c:var(--green)"></span><h3>Green</h3>Opens the aisle beside this carriage end.</div>
+      <div class="card btncard"><span class="pb" style="--c:var(--red)"></span><h3>Red</h3>Stops the group. Stop always wins.</div>
+    </div>
+    <ul class="ticks" style="margin-top:6mm">
+      <li>The existing buttons and wiring are kept</li>
+      <li>Every press appears live on the touch screen and the PC</li>
+      <li>Logged with source <b>Button</b> and the carriage name</li>
+      <li>Same PLC safety checks as every other command</li>
+    </ul>
+  </div>
+  <div style="position:absolute;left:var(--mx);width:150mm;top:170mm">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><u>control-box:8080/events</u></div><img src="assets/ui-pc-eventlog.png" alt=""></div>
+    <div class="cap" style="width:110mm"><b>Event log on the PC.</b> Every button press, with source, user and result — accepted, rejected or queued. Design concept.</div>
+  </div>
+  <style>.btncard{font-size:8.2pt;color:var(--muted);padding:4.5mm}.btncard h3{margin-top:3mm}.pb{display:block;width:10mm;height:10mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0,#fff0 40%),var(--c);box-shadow:0 0 0 1.4mm #e3e6eb,0 0 0 1.7mm #c5cbd4,0 1.5mm 3mm rgba(0,0,0,.25)}</style>
+  <div class="foot" style="right:90mm"><span>Mobile Shelving Control System</span><span class="mid">Feature 02</span><span class="pn">05</span></div>
+</section>
+
+<!-- ============ 6 FEATURE 3 ============ -->
+<section class="page" id="p6">
+  <div class="bleed" style="height:86mm"><img src="assets/control-desk-overlooking-archive.jpg" alt="" style="object-position:50% 50%"><div class="shade" style="background:linear-gradient(90deg,rgba(13,22,40,.7) 0%,rgba(13,22,40,0) 42%)"></div><span class="viz">Visualisation</span></div>
+  <div class="fnum" style="left:var(--mx);top:46mm"><small>Feature</small>03</div>
+  <div class="inner" style="top:95mm">
+    <div class="fhead"><div class="ficon"><img src="assets/icon-3.jpg" alt=""></div>
+      <div><div class="kicker">Feature 03 / 06</div><h2>PC and phone control program</h2></div></div>
+    <div class="cols" style="margin-top:6mm">
+      <div>
+        <p class="lead" style="font-size:10.2pt">One screen showing all groups at once, with the same open/stop, arrows and sensor lights as the touch screen. Opens in a browser on PCs, Android phones and tablets — nothing to install.</p>
+      </div>
+      <div>
+        <p style="font-size:8.6pt">A log keeps every movement and who or what requested it:</p>
+        <div style="margin-top:2mm">
+          <span class="chip" style="color:#2b5cb8;border-color:#b8c9ee"><span class="dot" style="background:#2b5cb8"></span>Screen</span>
+          <span class="chip" style="color:#2f9e5b;border-color:#b6dfc6"><span class="dot" style="background:#2f9e5b"></span>Button</span>
+          <span class="chip" style="color:#6b4fc8;border-color:#cfc5ef"><span class="dot" style="background:#6b4fc8"></span>PC</span>
+          <span class="chip" style="color:#1592a8;border-color:#b3dfe7"><span class="dot" style="background:#1592a8"></span>Phone</span>
+          <span class="chip" style="color:#0f6b5c;border-color:#b2d6cf"><span class="dot" style="background:#0f6b5c"></span>Auto</span>
+          <span class="chip" style="color:#b0307c;border-color:#e8bcd6"><span class="dot" style="background:#b0307c"></span>API</span>
+        </div>
+        <p style="font-size:8.6pt;margin-top:2mm">Arabic, Persian and English. Staff log in with a PIN; every command is logged with the user's name.</p>
+      </div>
+    </div>
+    <div style="position:relative;margin-top:7mm">
+      <div class="browser" style="width:136mm"><div class="bar"><i></i><i></i><i></i><u>control-box:8080/live</u></div><img src="assets/ui-pc-dashboard.png" alt=""></div>
+      <div class="phone" style="position:absolute;right:0;top:6mm;width:40mm"><img src="assets/ui-phone-control.png" alt=""></div>
+    </div>
+    <div class="cap" style="width:125mm"><b>PC "Live" page</b> with all four groups and the event log; <b>Android phone</b> with group selector and a big STOP. Design concepts.</div>
+  </div>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Feature 03 · PC &amp; phone</span><span class="pn">06</span></div>
+</section>
+
+<!-- ============ 7 FEATURE 4 ============ -->
+<section class="page dark" id="p7">
+  <div class="inner" style="top:20mm">
+    <div class="fhead"><div class="ficon"><img src="assets/icon-4.jpg" alt=""></div>
+      <div><div class="kicker">Feature 04 / 06</div><h2>Automatic aisle cycle</h2></div></div>
+    <p class="lead" style="margin-top:7mm;max-width:160mm">Choose the group, the starting aisle and the minutes per aisle — for example aisle 1 for 2 minutes, then aisle 2 for 2 minutes, and so on. Start, pause and stop from the PC or the API.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:8mm">
+      <div class="card step"><span>1</span><h3>Choose the group</h3>A, B, C or D — each runs its own cycle.</div>
+      <div class="card step"><span>2</span><h3>Start aisle</h3>Where the cycle begins in the row.</div>
+      <div class="card step"><span>3</span><h3>Minutes per aisle</h3>How long each aisle stays open.</div>
+    </div>
+    <div class="timeline">
+      <div style="flex:2"><i></i>Aisle 1 · 2 min</div><div style="flex:2"><i></i>Aisle 2 · 2 min</div>
+      <div class="wait" style="flex:1.3"><i></i>Occupied — waits</div><div style="flex:2"><i></i>Aisle 3 · 2 min</div><div style="flex:1.2;opacity:.55"><i></i>…</div>
+    </div>
+    <p style="font-size:8.4pt;color:#b8c3d6;margin-top:3mm">If an aisle is occupied, the cycle waits and resumes when it is clear. Losing the network pauses the cycle; the touch screen can lock it out for maintenance.</p>
+  </div>
+  <div style="position:absolute;left:var(--mx);top:152mm;width:146mm">
+    <div class="browser" style="border-color:#2a3a5c"><div class="bar"><i></i><i></i><i></i><u>control-box:8080/autocycle</u></div><img src="assets/ui-pc-autocycle.png" alt=""></div>
+  </div>
+  <div class="phone" style="position:absolute;right:var(--mx);top:146mm;width:44mm"><img src="assets/ui-phone-autocycle.png" alt=""></div>
+  <div class="inner cap" style="top:255mm;width:120mm">Group C cycle on the PC, "Waiting — aisle occupied", with the aisle timeline; the same cycle on a phone, aisle 5 with 1:19 left. Design concepts.</div>
+  <style>.step{font-size:8.2pt;color:#b8c3d6}.step span{display:inline-grid;place-items:center;width:7mm;height:7mm;border-radius:50%;border:.3mm solid var(--gold);color:var(--gold);font-weight:700;font-size:8pt;margin-bottom:3mm}.step h3{font-size:10pt}
+  .timeline{display:flex;gap:1.2mm;margin-top:7mm;font-size:7pt;font-weight:600;color:#fff}.timeline>div{background:rgba(196,154,69,.18);border-top:1mm solid var(--gold);padding:2mm 2.4mm;border-radius:0 0 1mm 1mm;white-space:nowrap}
+  .timeline .wait{background:rgba(242,194,48,.16);border-color:var(--yellow);color:var(--yellow)}.timeline i{display:none}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Feature 04 · Auto cycle</span><span class="pn">07</span></div>
+</section>
+
+<!-- ============ 8 FEATURE 5 ============ -->
+<section class="page" id="p8">
+  <div class="bleed" style="height:122mm"><img src="assets/control-cabinet-plc-wifi-gateway.jpg" alt="" style="object-position:50% 45%"><div class="shade" style="background:linear-gradient(90deg,rgba(13,22,40,.75) 0%,rgba(13,22,40,0) 45%)"></div><span class="viz">Visualisation</span></div>
+  <div class="fnum" style="left:var(--mx);top:82mm"><small>Feature</small>05</div>
+  <div class="inner" style="top:132mm">
+    <div class="fhead"><div class="ficon"><img src="assets/icon-5.jpg" alt=""></div>
+      <div><div class="kicker">Feature 05 / 06</div><h2>API for the database program</h2></div></div>
+    <div class="cols" style="margin-top:6mm">
+      <p class="lead" style="font-size:10.4pt">A local HTTP/JSON API: open, close or stop by group name and aisle number, read the live status, and control the automatic cycle.</p>
+      <ul class="ticks">
+        <li>Plain HTTP with JSON — any language or database tool can call it</li>
+        <li>Protected by an API key; nothing is reachable from the internet</li>
+        <li>Documentation and a test page included</li>
+        <li>Help with the first integration</li>
+      </ul>
+    </div>
+    <div class="flow">
+      <div class="fbox"><small>Database program</small><b>POST /aisles/command</b><span class="mono">{"group":"A","aisle":3,"action":"open"}</span></div>
+      <div class="arr">→</div>
+      <div class="fbox navy"><small>Control box → PLC</small><b>Safety check</b><span>Sensors, interlocks, local lock</span></div>
+      <div class="arr">→</div>
+      <div style="display:grid;gap:2mm">
+        <div class="fbox res" style="--c:var(--green)"><b>202 Accepted</b><span class="mono">commandId 1042</span></div>
+        <div class="fbox res" style="--c:var(--red)"><b>409 Conflict</b><span class="mono">aisle_occupied</span></div>
+      </div>
+    </div>
+    <div class="apistats">
+      <div><small>Base address</small><b class="mono">/api/v1</b></div>
+      <div><small>Authentication</small><b class="mono">X-API-Key</b></div>
+      <div><small>Endpoints</small><b>6</b></div>
+      <div><small>Reference</small><b>Page 12</b></div>
+    </div>
+  </div>
+  <style>.flow{display:grid;grid-template-columns:1.25fr 6mm 1fr 6mm 1fr;align-items:center;margin-top:9mm}.arr{text-align:center;color:var(--gold);font-size:14pt}
+  .fbox{background:#fff;border-radius:2.6mm;box-shadow:0 0 0 .25mm var(--line);padding:3.5mm 4mm;font-size:7.4pt;color:var(--muted)}.fbox small{display:block;font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1mm}
+  .fbox b{display:block;color:var(--navy);font-size:9pt;margin-bottom:.6mm}.fbox .mono{font-size:6.6pt}.fbox.navy{background:var(--navy);color:#b8c3d6}.fbox.navy b{color:#fff}
+  .fbox.res{border-left:1.2mm solid var(--c);padding:2.5mm 3.5mm}.fbox.res b{color:var(--c)}
+  .apistats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10mm;border-top:.35mm solid var(--navy)}.apistats div{padding-top:3mm}.apistats small{display:block;font-size:6.2pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}.apistats b{display:block;font-size:13pt;color:var(--navy);margin-top:1mm}.apistats b.mono{font-size:10pt;font-weight:600}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Feature 05 · Database API</span><span class="pn">08</span></div>
+</section>
+
+<!-- ============ 9 FEATURE 6 ============ -->
+<section class="page" id="p9">
+  <div class="inner" style="top:18mm">
+    <div class="fhead"><div class="ficon"><img src="assets/icon-6.jpg" alt=""></div>
+      <div><div class="kicker">Feature 06 / 06</div><h2>New user interface</h2></div></div>
+    <div class="cols" style="margin-top:6mm">
+      <p class="lead" style="font-size:10.2pt">A redesigned screen for the touch panel and the PC, in the same visual style: a top view of the shelving row, with the open aisle shown as a real gap.</p>
+      <ul class="ticks" style="margin-top:-1mm">
+        <li>Clear status colours and large touch targets</li>
+        <li>Arabic, Persian and English — one tap to switch, right-to-left for Arabic and Persian</li>
+        <li>PIN-protected maintenance page</li>
+      </ul>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--orange)"></i>Moving</span><span><i style="background:var(--yellow)"></i>Sensor: person</span>
+      <span><i style="background:var(--red)"></i>Stop</span><span><i style="background:var(--green)"></i>Ready / go</span>
+      <span><i style="background:transparent;border:.35mm dashed var(--navy)"></i>Open aisle</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm">
+      <div><div class="panel"><img src="assets/ui-hmi-group-a.png" alt=""></div><div class="cap"><b>English</b> · left-to-right</div></div>
+      <div><div class="panel"><img src="assets/ui-hmi-group-a-ar.png" alt=""></div><div class="cap" style="display:flex;justify-content:space-between"><span><b>Arabic</b> · right-to-left, Arabic-Indic digits</span><span class="ar" style="color:var(--navy);font-weight:500">العربية</span></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:6mm;margin-top:7mm;align-items:start">
+      <div><div class="panel"><img src="assets/ui-hmi-maintenance.png" alt=""></div><div class="cap"><b>Maintenance page (PIN).</b> Live PLC I/O, remote lock for auto cycle &amp; API, sensor test, link diagnostics. Design concepts.</div></div>
+      <div style="position:relative;height:56mm;border-radius:3mm;overflow:hidden"><img src="assets/hmi-panel-on-shelving.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:52% 50%"><span class="viz">Visualisation</span></div>
+    </div>
+  </div>
+  <style>.legend{display:flex;gap:5mm;flex-wrap:wrap;margin-top:5mm;font-size:7.4pt;color:var(--muted);padding:3mm 0;border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}.legend i{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;margin-right:1.6mm;vertical-align:-.4mm}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Feature 06 · User interface</span><span class="pn">09</span></div>
+</section>
+
+<!-- ============ 10 ARCHITECTURE ============ -->
+<section class="page" id="p10">
+  <div class="inner" style="top:18mm">
+    <div class="kicker">System architecture</div>
+    <h2>How it fits together</h2>
+    <p class="lead" style="max-width:165mm">Each group keeps its own PLC and safety logic. A Modbus gateway per group links it to one small control box, which serves the web screens, runs the automatic cycle and answers the API.</p>
+    <div class="card" style="padding:3mm;margin-top:6mm"><img src="assets/ui-architecture.png" alt="" style="display:block;width:100%;border-radius:1.6mm"></div>
+    <div class="chain">
+      <div><b>Group</b>Touch screen, buttons, sensors, motors</div><span>→</span>
+      <div><b>PLC</b>Safety logic, final say</div><span>→</span>
+      <div><b>Gateway</b>Modbus, wired or WiFi</div><span>→</span>
+      <div><b>Control box</b>Web, auto cycle, API, log</div><span>→</span>
+      <div><b>Users</b>PC, phone, database</div>
+    </div>
+  </div>
+  <div class="bleed" style="top:auto;bottom:0;height:96mm"><img src="assets/illustration-wireless-shelving-to-pc.jpg" alt="" style="object-position:50% 50%"><span class="viz" style="bottom:auto;top:4mm">Illustration</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:30mm;background:linear-gradient(0deg,rgba(13,22,40,.95) 0%,rgba(13,22,40,.8) 45%,rgba(13,22,40,0))"></div>
+  <style>.chain{display:grid;grid-template-columns:1fr 4mm 1fr 4mm 1fr 4mm 1fr 4mm 1fr;align-items:stretch;margin-top:6mm;font-size:7pt;color:var(--muted);line-height:1.35}
+  .chain>div{border-top:.6mm solid var(--gold);padding-top:2mm}.chain b{display:block;color:var(--navy);font-size:8.6pt;margin-bottom:.6mm}.chain>span{color:var(--gold);text-align:center;padding-top:2mm}</style>
+  <div class="foot" style="border-color:rgba(255,255,255,.25);color:#cdd5e3;z-index:2"><span>Mobile Shelving Control System</span><span class="mid">Architecture</span><span class="pn" style="color:var(--gold)">10</span></div>
+</section>
+
+<!-- ============ 11 OPTIONS ============ -->
+<section class="page" id="p11">
+  <div class="inner" style="top:18mm">
+    <div class="kicker">Options</div>
+    <h2>Three ways to connect</h2>
+    <p class="lead" style="max-width:165mm;font-size:10.4pt">The work is the same for all three; only the link between the cabinets and the control box changes. Hardware estimates are for 4 groups.</p>
+    <div style="display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:4mm;margin-top:7mm;align-items:stretch">
+      <div class="card opt"><small>Option 1</small><h3>Wired network</h3><div class="price">~$530</div>
+        <dl><dt>How</dt><dd>RS-485 to Ethernet gateway in each cabinet, network cable to the control box. PCs and phones join over the museum WiFi.</dd>
+        <dt>Features</dt><dd>All 6</dd><dt>Limits</dt><dd>Most reliable, but needs cable between cabinets; drilling may need approval.</dd></dl></div>
+      <div class="card opt rec"><small>Option 2 · Recommended</small><h3>WiFi</h3><div class="price">~$440</div>
+        <dl><dt>How</dt><dd>RS-485 to WiFi gateway in each cabinet and one WiFi access point. Staff phones, tablets and PCs join the control WiFi.</dd>
+        <dt>Features</dt><dd>All 6</dd><dt>Limits</dt><dd>No new cables. Signal to each cabinet is tested on Day 1; a weak group falls back to a cable.</dd></dl></div>
+      <div class="card opt"><small>Option 3</small><h3>Bluetooth + Android</h3><div class="price">~$160</div>
+        <dl><dt>How</dt><dd>Bluetooth serial module in each cabinet; an Android app connects directly to one group.</dd>
+        <dt>Features</dt><dd>1, 2, 6 + phone open/stop</dd><dt>Limits</dt><dd>~10 m range, one phone per group. No PC screen, no API; auto cycle only while the app is open.</dd></dl></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:9mm;margin-top:9mm">
+      <div>
+        <h3>Where the control software runs</h3>
+        <table style="margin-top:2mm">
+          <tr><th>Control box</th><th class="n">Est.</th></tr>
+          <tr><td><b>Small control box in the cabinet</b> <span class="badge" style="background:var(--gold-soft);color:#8a6a26">Recommended</span><br><span class="muted">Raspberry Pi 5 class, DIN-rail case, SSD. No screen, nobody switches it off by mistake; runs on the cabinet UPS.</span></td><td class="n">~$150</td></tr>
+          <tr><td><b>The museum's existing PC</b><br><span class="muted">Cheapest, but remote control stops whenever that PC is off or restarting.</span></td><td class="n">$0</td></tr>
+          <tr><td><b>New mini PC with Windows</b><br><span class="muted">Only for a dedicated control desk with its own monitor.</span></td><td class="n">~$450</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>WiFi option, hardware estimate</h3>
+        <table style="margin-top:2mm">
+          <tr><th>Item</th><th class="n">USD</th></tr>
+          <tr><td>RS-485 to WiFi Modbus gateway × 4</td><td class="n">120</td></tr>
+          <tr><td>WiFi access point</td><td class="n">60</td></tr>
+          <tr><td>Control box</td><td class="n">150</td></tr>
+          <tr><td>UPS 650 VA</td><td class="n">80</td></tr>
+          <tr><td>Cable and connectors</td><td class="n">30</td></tr>
+          <tr><td style="border-bottom:.35mm solid var(--navy)"><b>Total (estimate)</b></td><td class="n" style="border-bottom:.35mm solid var(--navy)"><b>~440</b></td></tr>
+        </table>
+        <p class="cap">Each group beyond four adds one gateway (~$30).</p>
+      </div>
+    </div>
+    <div class="sec">
+      <div><b>Separate network</b>Password-protected control WiFi, not the visitors' WiFi.</div>
+      <div><b>PIN per person</b>Every command is logged with the user's name.</div>
+      <div><b>Local only</b>API key for the database program; nothing reachable from the internet.</div>
+    </div>
+  </div>
+  <style>.opt{display:flex;flex-direction:column;font-size:7.6pt;padding:5mm}.opt small{font-size:6.2pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted)}.opt h3{margin-top:2mm;font-size:12pt}
+  .price{font-size:22pt;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin:1mm 0 3mm}.opt dt{font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:2.4mm}.opt dd{color:#3c4656;line-height:1.45}
+  .opt.rec{background:var(--navy);box-shadow:0 5mm 12mm rgba(13,22,40,.22);color:#c9d2e2}.opt.rec small{color:var(--gold)}.opt.rec h3,.opt.rec .price{color:#fff}.opt.rec dd{color:#c9d2e2}
+  .sec{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:8mm;padding-top:4mm;border-top:.25mm solid var(--line);font-size:7.6pt;color:var(--muted)}.sec b{display:block;color:var(--navy);font-size:8.6pt;margin-bottom:.5mm}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Connection &amp; hardware</span><span class="pn">11</span></div>
+</section>
+
+<!-- ============ 12 API ============ -->
+<section class="page" id="p12">
+  <div class="inner" style="top:18mm">
+    <div class="kicker">API reference</div>
+    <h2>One simple API</h2>
+    <p class="lead" style="font-size:10.4pt">Base address <code style="font-size:9pt;background:var(--gold-soft);padding:.4mm 1.6mm;border-radius:1mm">http://&lt;control-box&gt;:8080/api/v1</code>, header <code style="font-size:9pt;background:var(--gold-soft);padding:.4mm 1.6mm;border-radius:1mm">X-API-Key</code>.</p>
+    <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:7mm;margin-top:6mm">
+      <table>
+        <tr><th>Request</th><th>Purpose</th></tr>
+        <tr><td class="ep"><i class="m post">POST</i>/aisles/command</td><td>Open, close or stop an aisle by group and aisle number</td></tr>
+        <tr><td class="ep"><i class="m get">GET</i>/groups</td><td>Groups and their number of aisles</td></tr>
+        <tr><td class="ep"><i class="m get">GET</i>/groups/{group}/status</td><td>Open aisle, moving carriages and direction, sensor lights, mode</td></tr>
+        <tr><td class="ep"><i class="m post">POST</i>/autocycle</td><td>Start the cycle: group, start aisle, minutes per aisle</td></tr>
+        <tr><td class="ep"><i class="m del">DELETE</i>/autocycle/{group}</td><td>Stop the automatic cycle</td></tr>
+        <tr><td class="ep"><i class="m get">GET</i>/events</td><td>Movement log, filtered by date and group</td></tr>
+      </table>
+      <div>
+<pre><span class="pre-c">// request</span>
+<span class="k">POST</span> /api/v1/aisles/command
+{ "group": "A",
+  "aisle": 3,
+  "action": "open" }  <span class="pre-c">// open | close | stop</span></pre>
+<pre style="margin-top:2.5mm;border-left:1.2mm solid var(--green)"><span style="color:#7fd3a0;font-weight:600">202 Accepted</span>
+{ "accepted": true, "commandId": 1042 }</pre>
+<pre style="margin-top:2.5mm;border-left:1.2mm solid var(--red)"><span style="color:#f09088;font-weight:600">409 Conflict</span>
+{ "accepted": false,
+  "reason": "aisle_occupied" }</pre>
+      </div>
+    </div>
+    <div style="margin:9mm auto 0;width:152mm"><div class="browser"><div class="bar"><i></i><i></i><i></i><u>control-box:8080/api/docs</u></div><img src="assets/ui-api-test-page.png" alt=""></div>
+      <div class="cap"><b>API documentation and test page</b>, served by the control box: endpoint list, request and cURL, 202 and 409 examples, API keys. Design concept.</div></div>
+  </div>
+  <style>.ep{font-family:"JetBrains Mono",Menlo,monospace;font-size:7.2pt;white-space:nowrap;color:var(--navy)}.m{font-style:normal;display:inline-block;width:12mm;font-size:5.8pt;font-weight:600;letter-spacing:.04em}
+  .m.post{color:#8a6a26}.m.get{color:var(--green)}.m.del{color:var(--red)}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">API</span><span class="pn">12</span></div>
+</section>
+
+<!-- ============ 13 PLAN ============ -->
+<section class="page" id="p13">
+  <div class="inner" style="top:18mm">
+    <div class="kicker">Delivery</div>
+    <h2>Two weeks on site</h2>
+    <p class="lead" style="max-width:165mm">One trip of 12 working days, six days a week, building and testing directly on the real equipment. Before travel, Engineer A prepares the three-language screen templates (1 day) and Engineer B the control software (4 days).</p>
+    <div class="gantt">
+      <div class="gh0"></div><div class="gh pre">Before</div><div class="gh">D1</div><div class="gh">D2</div><div class="gh">D3</div><div class="gh">D4</div><div class="gh">D5</div><div class="gh">D6</div><div class="gh">D7</div><div class="gh">D8</div><div class="gh">D9</div><div class="gh">D10</div><div class="gh">D11</div><div class="gh">D12</div>
+      <div class="gl">Remote preparation<small>A 1 day · B 4 days</small></div><div class="track"><div class="bar b0" style="left:calc(0/13*100% + .8mm);width:calc(1/13*100% - 1.6mm)"></div></div>
+      <div class="gl">Backup, I/O map, UI approval<small>A + B</small></div><div class="track"><div class="bar b1" style="left:calc(1/13*100% + .8mm);width:calc(2/13*100% - 1.6mm)"></div></div>
+      <div class="gl">PLC logic + new HMI screens<small>Engineer A</small></div><div class="track"><div class="bar b2" style="left:calc(3/13*100% + .8mm);width:calc(6/13*100% - 1.6mm)"></div></div>
+      <div class="gl">Web screens, auto cycle, API<small>Engineer B</small></div><div class="track"><div class="bar b2" style="left:calc(2/13*100% + .8mm);width:calc(7/13*100% - 1.6mm)"></div></div>
+      <div class="gl">Install and test all groups<small>A + B</small></div><div class="track"><div class="bar b2" style="left:calc(9/13*100% + .8mm);width:calc(3/13*100% - 1.6mm)"></div></div>
+      <div class="gl"><b>Training and handover</b><small>A + B</small></div><div class="track"><div class="bar b1" style="left:calc(12/13*100% + .8mm);width:calc(1/13*100% - 1.6mm)"></div></div>
+    </div>
+    <div class="after">
+      <div style="background:var(--navy);color:#fff"><small>Day 12</small>Handover &amp; training</div>
+      <div><small>Then</small>2 weeks trial run, remote support</div>
+      <div><small>Then</small>3 months free software defect correction</div>
+    </div>
+    <p class="cap" style="margin-top:3mm">D1–D12 = working days in Najaf. Grey = remote preparation before travel. After handover: two weeks of trial run with remote support.</p>
+
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:9mm;margin-top:10mm">
+      <div>
+        <h3>Two weeks is possible only if</h3>
+        <ol class="conds">
+          <li>Before travel, the museum sends the PLC and HMI program files (or a remote session to a laptop on one PLC) and confirms the number of groups.</li>
+          <li>The PLC and HMI programs are not password-locked. If they are, add 3–5 days.</li>
+          <li>The control box, gateways and WiFi access point (or cable) are on site on Day 1.</li>
+          <li>The new screen design is approved by the end of Day 2. Later changes go into a second phase.</li>
+          <li>Access 6 days a week, including evenings outside visiting hours, with one museum staff member for testing.</li>
+        </ol>
+      </div>
+      <div class="card" style="background:var(--navy);color:#c9d2e2;box-shadow:none;align-self:start">
+        <div class="kicker">Focus</div>
+        <p style="margin-top:3mm;font-size:8.6pt">To fit two weeks, the separate survey trip and the off-site simulator test were removed, and a short Arabic / Persian / English quick guide replaces a full manual.</p>
+        <p style="margin-top:3mm;color:#fff;font-weight:600;font-size:10pt">All six features stay in scope.</p>
+      </div>
+    </div>
+  </div>
+  <style>.gantt{display:grid;grid-template-columns:50mm repeat(13,1fr);row-gap:3.4mm;margin-top:9mm;align-items:center}
+  .gh0{border-bottom:.35mm solid var(--navy);align-self:stretch}.track{grid-column:2/-1;position:relative;height:7mm;background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) .25mm,transparent .25mm,transparent calc(100%/13))}
+  .track .bar{position:absolute;top:1mm}
+  .after{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2mm;margin-top:6mm;font-size:8pt;font-weight:600;color:var(--navy)}.after div{background:var(--gold-soft);padding:3mm 4mm;border-radius:1.4mm}.after small{display:block;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6mm}
+  .gh{font-size:6.6pt;font-weight:600;color:var(--muted);text-align:center;padding-bottom:2mm;border-bottom:.35mm solid var(--navy)}.gh.pre{color:#9aa3b0}
+  .gl{grid-column:1;font-size:8.2pt;color:var(--ink);line-height:1.25}.gl small{display:block;font-size:6.4pt;color:var(--muted)}
+  .bar{height:5mm;border-radius:2.5mm}.b0{background:#d9dee5}.b1{background:var(--navy)}.b2{background:var(--gold)}
+  ol.conds{margin-top:3mm;padding-left:0;list-style:none;counter-reset:c;font-size:8.4pt}ol.conds li{counter-increment:c;position:relative;padding-left:8mm;margin-bottom:2.6mm}
+  ol.conds li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:0;font-weight:700;color:var(--gold);font-size:8pt}</style>
+  <div class="foot"><span>Mobile Shelving Control System</span><span class="mid">Delivery plan</span><span class="pn">13</span></div>
+</section>
+
+<!-- ============ 14 DELIVERABLES ============ -->
+<section class="page" id="p14">
+  <div class="inner" style="top:18mm">
+    <div class="kicker">Handover</div>
+    <h2>What the museum receives</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:7mm">
+      <div class="card dl"><h3>Software &amp; source</h3><ul class="ticks">
+        <li>Updated PLC and touch-screen programs for all groups</li><li>Control software: web screens for PC and phone, automatic cycle, API</li>
+        <li>Source code of the control software, API and the updated PLC/HMI programs</li></ul></div>
+      <div class="card dl"><h3>Documents</h3><ul class="ticks">
+        <li>Quick guide in Arabic, Persian and English</li><li>API guide and test page</li><li>I/O list</li><li>Backup of all programs</li></ul></div>
+      <div class="card dl" style="background:var(--navy);box-shadow:none;color:#c9d2e2"><h3>Warranty &amp; support</h3>
+        <div class="supp"><b>2</b><span>weeks of trial-run support after handover</span></div>
+        <div class="supp"><b>3</b><span>months free correction of software defects, by remote access</span></div></div>
+      <div class="card dl"><h3>Existing equipment kept</h3><ul class="ticks">
+        <li>Delta DOP-series 7" touch screens, one per group</li><li>Delta DVP-series PLC (DVP-14SS2)</li>
+        <li>8-channel 24 V relay boards driving the motors</li><li>Red/green push buttons, aisle sensors, hand wheels</li></ul></div>
+    </div>
+    <h3 style="margin-top:8mm">Assumptions</h3>
+    <div class="assume">
+      <p>4 shelving groups (A–D) with working aisle sensors and push buttons already wired to the PLC inputs.</p>
+      <p>Motors, carriages, mechanics and wiring are in good condition; repairs and new sensors are quoted separately if needed.</p>
+      <p>The museum provides power and a place for the control box, allows a separate control WiFi (or a LAN connection), and has at least one Android phone or tablet.</p>
+      <p>The database program is developed by the museum; we provide the API, its guide and help with the first integration.</p>
+      <p>Everything runs on the museum's local network; access from the internet is not included.</p>
+      <p>Hardware estimates exclude Iraqi taxes and bank transfer fees.</p>
+    </div>
+  </div>
+  <div class="bleed" style="top:auto;bottom:0;height:76mm;background:#101b2a"><img src="assets/ui-device-mockups.png" alt="" style="object-fit:contain;height:60mm;margin-top:2mm"></div>
+  <style>.dl{font-size:8.2pt;padding:5.5mm}.dl h3{margin-bottom:2mm}.dl .ticks li{margin:1.3mm 0}.dl[style*="navy"] h3{color:#fff}
+  .supp{display:grid;grid-template-columns:13mm 1fr;align-items:center;margin-top:3mm}.supp b{font-size:24pt;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-.03em}
+  .assume{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm;margin-top:3mm;font-size:8.2pt;color:#3c4656}.assume p{margin:0 0 2mm;padding-top:2mm;border-top:.25mm solid var(--line)}</style>
+  <div class="foot" style="border-color:rgba(255,255,255,.2);color:#b8c3d6;z-index:2"><span>Mobile Shelving Control System</span><span class="mid">Deliverables &amp; support</span><span class="pn" style="color:var(--gold)">14</span></div>
+</section>
+
+<!-- ============ 15 BACK COVER ============ -->
+<section class="page dark" id="p15">
+  <div class="bleed" style="height:297mm"><img src="assets/archive-hall-navy-corridor.jpg" alt="" style="object-position:50% 50%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(13,22,40,.35) 0%,rgba(13,22,40,.55) 45%,#0d1628 78%)"></div>
+  <div class="inner" style="bottom:26mm">
+    <svg style="width:22mm;height:16mm;color:#fff;display:block"><use href="#mark"/></svg>
+    <div style="font-size:15pt;font-weight:600;margin-top:6mm;letter-spacing:-.01em;color:#fff">Najaf Museum <span class="gold">·</span> Mobile Shelving Control</div>
+    <div class="ar" style="display:block;text-align:left;font-size:13pt;color:var(--gold);margin-top:2mm">نظام التحكّم بالرفوف المتحرّكة</div>
+    <p style="margin-top:10mm;max-width:120mm;color:#b8c3d6;font-size:9pt">Every command — screen, button, PC, phone, automatic cycle or API — passes through the same PLC safety logic.</p>
+    <div style="margin-top:14mm;padding-top:5mm;border-top:.25mm solid rgba(255,255,255,.18);display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;color:#b8c3d6">
+      <div>Contact: <span style="display:inline-block;width:62mm;border-bottom:.25mm solid rgba(255,255,255,.45);height:3mm"></span></div>
+      <div style="letter-spacing:.18em;text-transform:uppercase;font-size:7pt">Najaf <span class="gold">·</span> 2026</div>
+    </div>
+    <p style="margin-top:6mm;font-size:6.6pt;color:#7f8ba3">Images are visualisations; UI screens are design concepts. Hardware costs are estimates.</p>
+  </div>
+</section>
+
+</body>
+</html>

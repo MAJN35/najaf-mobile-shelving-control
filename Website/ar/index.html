@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام التحكم بالرفوف المتحركة · متحف النجف</title>
+<meta name="description" content="تحديث نظام الرفوف الأرشيفية المتحركة في متحف النجف: شاشة لمس بتصميم جديد، وتحكّم من الحاسوب والهاتف، ودورة تلقائية للممرات، وواجهة برمجية لبرنامج قاعدة البيانات، وكل ذلك يخضع لمنطق السلامة نفسه في وحدة PLC.">
+<meta name="theme-color" content="#0d1628">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="ar" href="index.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="نظام التحكم بالرفوف المتحركة · متحف النجف">
+<meta property="og:description" content="شاشة لمس، وتحكّم من الحاسوب والهاتف، ودورة تلقائية للممرات، وواجهة برمجية لقاعدة البيانات لرفوف الأرشيف المتحركة في المتحف. الكلمة الأخيرة في كل حركة لوحدة PLC.">
+<meta property="og:image" content="../assets/img/og-image.jpg">
+<meta property="og:image:alt" content="قاعة أرشيف بأعمدة كحلية ورفوف متحركة على الجانبين (تصوّر توضيحي)">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="متحف النجف · نظام التحكم بالرفوف المتحركة، العودة إلى الأعلى">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#16233f" stroke="#c49a45" stroke-opacity=".45" stroke-width="2"/><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+      <span class="brand__text"><span class="brand__name">متحف النجف</span><span class="brand__sub">نظام التحكم بالرفوف المتحركة</span></span>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="أقسام الصفحة">
+      <a href="#features">المزايا</a>
+      <a href="#interface">الواجهة</a>
+      <a href="#demo">العرض التفاعلي</a>
+      <a href="#safety">السلامة</a>
+      <a href="#architecture">بنية النظام</a>
+      <a href="#api">الواجهة البرمجية</a>
+      <a href="#hardware">الأجهزة</a>
+      <a href="#plan">الخطة</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="lang-switch" data-hint="English version available · النسخة الإنجليزية">
+      <span aria-current="true" lang="ar">عربي</span>
+      <a href="../index.html#top" data-lang-link="../index.html" hreflang="en" lang="en" title="English">EN</a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. الواجهة الرئيسية -->
+<section class="hero" id="top" data-spy aria-labelledby="hero-title">
+  <div class="hero__media">
+    <picture>
+      <source srcset="../assets/img/archive-hall-navy-corridor.webp" type="image/webp">
+      <img src="../assets/img/archive-hall-navy-corridor.jpg" alt="قاعة أرشيف طويلة بأعمدة كحلية ورفوف متحركة على الجانبين" width="1800" height="1004" fetchpriority="high">
+    </picture>
+  </div>
+  <span class="hero__caption">تصوّر توضيحي</span>
+  <div class="hero__content wrap">
+    <div class="hero__mark reveal">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+      متحف النجف · نظام التحكم بالرفوف المتحركة
+    </div>
+    <h1 id="hero-title" class="reveal" style="--d:.08s">كلّ ممرٍّ تحت تحكّمٍ <em>هادئٍ وآمن</em>.</h1>
+    <p class="hero__sub reveal" style="--d:.16s">تحديثٌ لرفوف الأرشيف المتحركة كهربائياً في المتحف، بجوار مرقد الإمام علي (عليه السلام): شاشة لمس بتصميم جديد، وتحكّم من الحاسوب والهاتف، ودورة تلقائية للممرات، وواجهة برمجية لبرنامج قاعدة البيانات. ويمرّ كلّ أمرٍ عبر منطق السلامة نفسه في وحدة التحكم PLC.</p>
+    <div class="hero__ctas reveal" style="--d:.24s">
+      <a class="btn btn--gold" href="#features">استكشف المزايا
+        <svg class="flip" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--ghost" href="#interface">شاهد الواجهة</a>
+    </div>
+  </div>
+  <div class="facts">
+    <ul class="wrap">
+      <li><b>6</b><span>مزايا رئيسية</span></li>
+      <li><b>4</b><span>مجموعات رفوف (A–D)</span></li>
+      <li><b>3</b><span>لغات: العربية والفارسية والإنجليزية</span></li>
+      <li><b>12</b><span>يوم عمل في الموقع</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. التحدي والنهج -->
+<section class="section section--paper" id="challenge" data-spy aria-labelledby="challenge-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow reveal">التحدي ونهجنا</span>
+      <h2 class="h2 reveal" id="challenge-title">نحافظ على ما يعمل، ونضيف ما ينقص.</h2>
+      <p class="lead reveal">تعمل الرفوف حالياً بوحدات تحكم Delta DVP موثوقة، ومرحّلات، وحسّاسات للممرات، وأزرار ضغط حمراء وخضراء. لكن ما ينقصها هو الرؤية الواضحة والتحكم عن بُعد: فالشاشة الحالية تعرض كتلاً رمادية فقط، بلا أسهم تبيّن الحركة ولا عرض لحالة الحسّاسات، ولا يمكن التحكم بها من مكتب أو هاتف.</p>
+      <p class="reveal">نُبقي على المعدّات المجرَّبة ونضيف فوقها برنامج تحكم، لتبدو شاشة اللمس والحاسوب والهاتف متطابقة في الشكل والسلوك، بالعربية والفارسية والإنجليزية.</p>
+      <div class="keep-add">
+        <div class="panel reveal">
+          <h3><span class="tag">نُبقي</span> المعدّات الحالية</h3>
+          <ul>
+            <li>وحدات Delta DVP وأسلاكها</li>
+            <li>لوحات المرحّلات ومحرّكات العربات</li>
+            <li>حسّاسات الممرات في كل مجموعة</li>
+            <li>الأزرار الحمراء والخضراء والمقبض اليدوي</li>
+            <li>شاشات اللمس Delta DOP مقاس 7 بوصات</li>
+          </ul>
+        </div>
+        <div class="panel panel--add reveal" style="--d:.1s">
+          <h3><span class="tag">نُضيف</span> برنامج التحكم</h3>
+          <ul>
+            <li>واجهة جديدة لشاشة اللمس</li>
+            <li>التحكم من الحاسوب وهاتف أندرويد</li>
+            <li>دورة تلقائية للممرات</li>
+            <li>واجهة برمجية HTTP/JSON لبرنامج قاعدة البيانات</li>
+            <li>سجلّ أحداث لكل حركة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="figure reveal" style="--d:.1s">
+      <picture>
+        <source srcset="../assets/img/archive-shelves-manuscripts-closeup.webp" type="image/webp">
+        <img src="../assets/img/archive-shelves-manuscripts-closeup.jpg" alt="صناديق أرشيف ومخطوطات قديمة مجلّدة بالجلد على أحد الرفوف" width="1200" height="1200" loading="lazy">
+      </picture>
+      <figcaption>ما تحميه الرفوف: مخطوطات وصناديق أرشيف. تصوّر توضيحي.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. المزايا -->
+<section class="section" id="features" data-spy aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">نطاق العمل</span>
+      <h2 class="h2 reveal" id="features-title">ست مزايا، ومنطق سلامة واحد.</h2>
+      <p class="lead reveal">سواء جاء الأمر من شاشة اللمس، أو زر ضغط، أو حاسوب، أو هاتف، أو الدورة التلقائية، أو برنامج قاعدة البيانات، فإن وحدة PLC تتحقق منه بالطريقة نفسها تماماً.</p>
+    </div>
+    <ol class="features">
+      <li class="feature reveal">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-1.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">01</span></div>
+        <h3>شاشة اللمس: فتح وإيقاف مع عرض مباشر</h3>
+        <p>المس رقم الممر لفتحه، والمس «إيقاف» للتوقف. تُبيّن الأسهم العربات المتحركة واتجاه حركتها، ويضيء مؤشر أصفر عندما يرصد حسّاس الممر وجود شخص.</p>
+        <a class="feature__link" href="#demo">جرّب العرض التفاعلي <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.06s">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-2.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">02</span></div>
+        <h3>الأزرار الحمراء والخضراء</h3>
+        <p>الأخضر يفتح الممر المجاور للزر، والأحمر يوقف الحركة. يبقى السلوك كما اعتاده الموظفون، مع ظهور كل ضغطة الآن على شاشة اللمس والحاسوب.</p>
+        <a class="feature__link" href="#hardware">اطّلع على الأجهزة <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.12s">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-3.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">03</span></div>
+        <h3>برنامج التحكم من الحاسوب والهاتف</h3>
+        <p>جميع المجموعات على شاشة واحدة، بالفتح والإيقاف والأسهم ومؤشرات الحسّاسات نفسها، مع سجلّ أحداث يبيّن مصدر كل حركة: الشاشة، الزر، الحاسوب، الهاتف، الدورة التلقائية أو الواجهة البرمجية.</p>
+        <a class="feature__link" href="#interface" data-tab="pc">شاشات الحاسوب <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-4.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">04</span></div>
+        <h3>الدورة التلقائية للممرات</h3>
+        <p>اختر المجموعة وممر البداية وعدد الدقائق لكل ممر، ثم ابدأ أو أوقف مؤقتاً أو أنهِ الدورة من الحاسوب أو الهاتف أو الواجهة البرمجية. وإذا كان الممر مشغولاً تنتظر الدورة حتى يخلو ثم تستأنف.</p>
+        <a class="feature__link" href="#interface" data-tab="phone">شاشات الدورة التلقائية <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.06s">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-5.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">05</span></div>
+        <h3>واجهة برمجية لبرنامج قاعدة البيانات</h3>
+        <p>واجهة HTTP/JSON محلية: فتح ممر أو إغلاقه أو إيقافه بحسب المجموعة ورقم الممر، وقراءة الحالة المباشرة، والتحكم بالدورة التلقائية. ترافقها أدلة استخدام وصفحة اختبار.</p>
+        <a class="feature__link" href="#api">اقرأ عن الواجهة البرمجية <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+      <li class="feature reveal" style="--d:.12s">
+        <div class="feature__top"><img class="feature__icon" src="../assets/img/icons/feature-6.jpg" alt="" width="76" height="76" loading="lazy"><span class="feature__num">06</span></div>
+        <h3>واجهة مستخدم جديدة</h3>
+        <p>منظر علوي لصف الرفوف يُظهر الممر المفتوح فجوةً حقيقية، وألوان حالة واضحة، وأزرار لمس كبيرة، والعربية والفارسية والإنجليزية مع اتجاه من اليمين إلى اليسار، وصفحة صيانة محمية برمز PIN.</p>
+        <a class="feature__link" href="#interface" data-tab="touch">شاشة اللمس <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. الواجهة -->
+<section class="section section--paper" id="interface" data-spy aria-labelledby="interface-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">معرض الواجهات</span>
+      <h2 class="h2 reveal" id="interface-title">لغة تصميم واحدة على كل الشاشات.</h2>
+      <p class="lead reveal">تتشارك لوحة اللمس والحاسوب والهاتف المنظرَ العلوي نفسه والألوان والأزرار نفسها، فيتعلّمها الموظفون مرة واحدة. انقر أي شاشة لتكبيرها.</p>
+    </div>
+    <figure class="reveal" style="margin:0">
+      <button class="opener zoom" type="button" data-full="../assets/img/ui/device-mockups.png">
+        <picture>
+          <source srcset="../assets/img/ui/device-mockups.webp" type="image/webp">
+          <img src="../assets/img/ui/device-mockups.png" alt="برنامج التحكم على حاسوب محمول، ولوحة لمس مقاس 7 بوصات مثبتة على الرفوف مع زرين أخضر وأحمر، وهاتف أندرويد" width="1600" height="1000" loading="lazy">
+        </picture>
+      </button>
+      <figcaption class="sr-only">حاسوب محمول ولوحة لمس وهاتف تعرض جميعها العرض المباشر نفسه للرفوف.</figcaption>
+    </figure>
+
+    <div class="tabs reveal" role="tablist" id="ui-tabs" aria-label="الجهاز">
+      <button class="tab" role="tab" id="tab-touch" data-name="touch" aria-selected="true" aria-controls="panel-touch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>شاشة اللمس</button>
+      <button class="tab" role="tab" id="tab-pc" data-name="pc" aria-selected="false" aria-controls="panel-pc" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>الحاسوب</button>
+      <button class="tab" role="tab" id="tab-phone" data-name="phone" aria-selected="false" aria-controls="panel-phone" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>الهاتف</button>
+      <button class="tab" role="tab" id="tab-api" data-name="api" aria-selected="false" aria-controls="panel-api" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>الواجهة البرمجية</button>
+    </div>
+
+    <div class="tabpanel" id="panel-touch" role="tabpanel" aria-labelledby="tab-touch">
+      <div class="showcase showcase--hmi">
+        <figure class="shot">
+          <div class="seg" data-target="hmi-pic" role="group" aria-label="لغة الشاشة">
+            <button type="button" aria-pressed="true" data-src="../assets/img/ui/hmi-group-a-ar" data-alt="شاشة اللمس للمجموعة A بالعربية: الممر 4 قيد الفتح، والعربات من AK إلى AI تتحرك لليمين، ومؤشر الحسّاس مضاء في الممر 4">العربية</button>
+            <button type="button" aria-pressed="false" lang="en" data-src="../assets/img/ui/hmi-group-a" data-alt="Touch screen for Group A in English: aisle 4 opening, carriages AK to AI moving right, sensor light on aisle 4">English</button>
+          </div>
+          <button class="zoom frame-hmi" type="button" data-full="../assets/img/ui/hmi-group-a-ar.png">
+            <picture id="hmi-pic">
+              <source srcset="../assets/img/ui/hmi-group-a-ar.webp" type="image/webp">
+              <img src="../assets/img/ui/hmi-group-a-ar.png" alt="شاشة اللمس للمجموعة A بالعربية: الممر 4 قيد الفتح، والعربات من AK إلى AI تتحرك لليمين، ومؤشر الحسّاس مضاء في الممر 4" width="1600" height="960" loading="lazy">
+            </picture>
+          </button>
+          <figcaption><b>لوحة لمس 7 بوصات · المجموعة A</b>منظر علوي للصف: الممر 4 يُفتح فجوةً حقيقية، والعربات المتحركة باللون البرتقالي مع أسهم، ومؤشر الحسّاس الأصفر في الممر 4، وآخر حدث مع مصدره.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-hmi" type="button">
+            <picture>
+              <source srcset="../assets/img/ui/hmi-maintenance.webp" type="image/webp">
+              <img src="../assets/img/ui/hmi-maintenance.png" alt="صفحة الصيانة المحمية برمز PIN، تعرض مداخل ومخارج وحدة PLC مباشرة، والقفل المحلي، واختبار الحسّاسات" width="1600" height="960" loading="lazy">
+            </picture>
+          </button>
+          <figcaption><b>صفحة الصيانة (محمية برمز PIN)</b>مداخل ومخارج وحدة PLC مباشرة، وقفل محلي يعطّل الدورة التلقائية والواجهة البرمجية، واختبار للحسّاسات، وتشخيص للاتصال.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
+      <div class="showcase">
+        <figure class="shot span-2">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="../assets/img/ui/pc-dashboard.webp" type="image/webp"><img src="../assets/img/ui/pc-dashboard.png" alt="صفحة العرض المباشر على الحاسوب تُظهر مجموعات الرفوف الأربع بحالتها الحية مع سجلّ الأحداث" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>العرض المباشر · جميع المجموعات</b>المجموعات من A إلى D على شاشة واحدة، بالفتح والإيقاف والأسهم ومؤشرات الحسّاسات نفسها كما في لوحة اللمس، مع سجلّ الأحداث ومصدر كل منها.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="../assets/img/ui/pc-autocycle.webp" type="image/webp"><img src="../assets/img/ui/pc-autocycle.png" alt="إعدادات الدورة التلقائية: المجموعة وممر البداية والدقائق لكل ممر، والمجموعة C في حالة انتظار لأن أحد الممرات مشغول" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>الدورة التلقائية للممرات</b>المجموعة، وممر البداية، والدقائق لكل ممر. وهنا تنتظر المجموعة C لأن الممر 5 مشغول.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="../assets/img/ui/pc-eventlog.webp" type="image/webp"><img src="../assets/img/ui/pc-eventlog.png" alt="سجلّ أحداث قابل للتصفية بأسماء المستخدمين والمصادر والنتائج، مثل مقبول أو مرفوض لأن الممر مشغول" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>سجلّ الأحداث</b>من طلب كل حركة أو ما الذي طلبها، والنتيجة: مقبول، أو في الانتظار، أو مرفوض مع ذكر السبب.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" hidden>
+      <div class="showcase showcase--phones">
+        <figure class="shot">
+          <button class="zoom frame-phone" type="button">
+            <picture><source srcset="../assets/img/ui/phone-control.webp" type="image/webp"><img src="../assets/img/ui/phone-control.png" alt="هاتف أندرويد يعرض اختيار المجموعة ومنظراً مصغّراً للصف وعشرة أزرار للممرات وزر إيقاف كبيراً" width="780" height="1688" loading="lazy"></picture>
+          </button>
+          <figcaption><b>التحكم</b>اختيار المجموعة، ومنظر الصف، وأزرار الممرات، وزر إيقاف كبير.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="zoom frame-phone" type="button">
+            <picture><source srcset="../assets/img/ui/phone-autocycle.webp" type="image/webp"><img src="../assets/img/ui/phone-autocycle.png" alt="هاتف أندرويد يعرض الدورة التلقائية للمجموعة C عند الممر 5 مع حلقة تقدّم وزرَّي الإيقاف المؤقت والإنهاء" width="780" height="1688" loading="lazy"></picture>
+          </button>
+          <figcaption><b>الدورة التلقائية</b>التقدّم، والوقت المتبقي، والإيقاف المؤقت والإنهاء.</figcaption>
+        </figure>
+        <div class="shot-text">
+          <h3>لا شيء يحتاج إلى تثبيت</h3>
+          <p class="muted">برنامج التحكم تطبيق ويب، تُفتح شاشاته في المتصفح على أي حاسوب أو هاتف أندرويد أو جهاز لوحي متصل بشبكة التحكم.</p>
+          <ul>
+            <li>المنظر العلوي والألوان نفسها كما في لوحة اللمس</li>
+            <li>يسجّل كل موظف دخوله برمز PIN خاص به</li>
+            <li>يُسجَّل كل أمر باسم المستخدم الذي أصدره</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+      <div class="showcase">
+        <figure class="shot span-2">
+          <button class="zoom frame-browser" type="button">
+            <picture><source srcset="../assets/img/ui/api-test-page.webp" type="image/webp"><img src="../assets/img/ui/api-test-page.png" alt="صفحة توثيق الواجهة البرمجية واختبارها، مع قائمة الطلبات ومثال طلب والردّين 202 و409" width="1600" height="1000" loading="lazy"></picture>
+          </button>
+          <figcaption><b>دليل الواجهة البرمجية وصفحة الاختبار</b>قائمة الطلبات، وطلب يمكن إرساله من المتصفح، وأمثلة للردود، وإدارة مفاتيح الوصول. <a href="#api">انتقل إلى قسم الواجهة البرمجية</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="note-vis">شاشات الواجهة تصاميم مبدئية؛ ويُتّفق مع المتحف على الألوان النهائية والتسميات العربية والفارسية قبل البرمجة.</p>
+  </div>
+</section>
+
+<!-- 5. العرض التفاعلي -->
+<section class="section section--navy" id="demo" data-spy aria-labelledby="demo-title">
+  <div class="wrap demo-wrap">
+    <div class="section-head" style="margin-bottom:8px">
+      <span class="eyebrow reveal">عرض تفاعلي مباشر</span>
+      <h2 class="h2 reveal" id="demo-title">افتح ممراً، ثم حاول أن تتجاوز القواعد.</h2>
+      <p class="lead reveal">محاكاة للمجموعة A في متصفحك: عشرة ممرات، والعربات من AN إلى AF، بمنظر من الأعلى. المس رقم ممر لفتحه، أو اضغط «إيقاف» أثناء الحركة، أو ضع شخصاً في الممر المفتوح وشاهد كيف ترفض وحدة PLC إغلاقه.</p>
+    </div>
+
+    <div class="demo reveal" id="shelving-demo">
+      <div class="demo__bar">
+        <span class="t">المجموعة A</span><span class="s">10 ممرات · وضع يدوي</span>
+        <span class="demo__status" data-state="ready" role="status">جاهز</span>
+      </div>
+      <div class="demo__body">
+        <div class="demo__live">
+          <div class="demo__legend">
+            <b>العرض المباشر</b>
+            <span class="demo__moving" style="color:#a8501a;font-weight:600"></span>
+            <span><i class="lg-move"></i>تتحرك</span>
+            <span><i class="lg-sensor"></i>الحسّاس: شخص</span>
+            <span><i class="lg-open"></i>ممر مفتوح</span>
+          </div>
+          <div class="stage-scroll"><div class="stage" role="img" aria-label="منظر علوي للمجموعة A"></div></div>
+        </div>
+        <div class="demo__controls" role="group" aria-label="أزرار الممرات">
+          <button class="aisle-btn" type="button" data-aisle="1"><small>ممر</small><span>1</span></button>
+          <button class="aisle-btn" type="button" data-aisle="2"><small>ممر</small><span>2</span></button>
+          <button class="aisle-btn" type="button" data-aisle="3"><small>ممر</small><span>3</span></button>
+          <button class="aisle-btn" type="button" data-aisle="4"><small>ممر</small><span>4</span></button>
+          <button class="aisle-btn" type="button" data-aisle="5"><small>ممر</small><span>5</span></button>
+          <button class="aisle-btn" type="button" data-aisle="6"><small>ممر</small><span>6</span></button>
+          <button class="aisle-btn" type="button" data-aisle="7"><small>ممر</small><span>7</span></button>
+          <button class="aisle-btn" type="button" data-aisle="8"><small>ممر</small><span>8</span></button>
+          <button class="aisle-btn" type="button" data-aisle="9"><small>ممر</small><span>9</span></button>
+          <button class="aisle-btn" type="button" data-aisle="10"><small>ممر</small><span>10</span></button>
+          <button class="stop-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#fff"/></svg>إيقاف</button>
+        </div>
+        <div class="demo__foot">
+          <button class="switch" type="button" role="switch" aria-checked="false"><span class="switch__track" aria-hidden="true"></span>شخص داخل الممر المفتوح</button>
+          <button class="reset-btn" type="button">إعادة الضبط</button>
+          <span class="demo__hint">البرتقالي = حركة · السهم = الاتجاه · الضوء الأصفر = الحسّاس يرصد شخصاً</span>
+        </div>
+        <div class="log">
+          <div class="log__head"><span>سجلّ الأحداث</span><span>المصدر · النتيجة</span></div>
+          <ol aria-live="polite" aria-relevant="additions" aria-label="سجلّ الأحداث"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-notes">
+      <div class="reveal"><b>حركة واحدة في كل مرة</b>أي طلب جديد أثناء حركة العربات يُرفض مع الرمز <code dir="ltr">group_busy</code>.</div>
+      <div class="reveal" style="--d:.06s"><b>الإيقاف له الأولوية دائماً</b>يوقف زر «إيقاف» جميع العربات فوراً، من أي شاشة أو زر أو من الواجهة البرمجية.</div>
+      <div class="reveal" style="--d:.12s"><b>الكلمة الأخيرة للحسّاس</b>لا يُغلق ممر مشغول أبداً: <code dir="ltr">aisle_occupied</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. السلامة أولاً -->
+<section class="section section--navy" id="safety" data-spy aria-labelledby="safety-title" style="padding-top:0">
+  <div class="wrap split split--rev">
+    <figure class="figure reveal">
+      <picture>
+        <source srcset="../assets/img/open-aisle-lit-symmetric.webp" type="image/webp">
+        <img src="../assets/img/open-aisle-lit-symmetric.jpg" alt="ممر واحد مفتوح بين عربتي رفوف وأرضيته مضاءة" width="1800" height="1004" loading="lazy">
+      </picture>
+      <figcaption>الممر المفتوح مكانٌ يعمل فيه الناس. تصوّر توضيحي.</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow reveal">السلامة أولاً</span>
+      <h2 class="h2 reveal" id="safety-title">الأوامر عن بُعد مجرّد طلبات، والقرار لوحدة PLC.</h2>
+      <p class="lead reveal">لا تقبل وحدة PLC أي أمر إلا إذا سمحت به حسّاسات الممرات وأقفال الأمان، تماماً كضغطة زر. وهذه القواعد مبرمجة في وحدة PLC نفسها، لا في الحاسوب.</p>
+      <ol class="rules">
+        <li class="reveal"><b>لا تتحرك أي عربة نحو ممر يرصد حسّاسه شخصاً؛</b> فإما أن ينتظر الطلب أو يُرفض مع ذكر السبب.</li>
+        <li class="reveal"><b>الإيقاف يتقدّم دائماً</b> على أي أمر فتح، سواء صدر من الشاشة أو الزر الأحمر أو الحاسوب أو الهاتف أو الواجهة البرمجية.</li>
+        <li class="reveal"><b>حركة واحدة فقط لكل مجموعة في الوقت نفسه؛</b> وأي طلب جديد أثناء الحركة يوضع في الانتظار أو يُرفض.</li>
+        <li class="reveal"><b>عند انقطاع الحاسوب أو الشبكة</b> تستمر شاشات اللمس والأزرار بالعمل بشكل طبيعي، وتتوقف الدورة التلقائية مؤقتاً.</li>
+        <li class="reveal"><b>قفل محلي للصيانة:</b> يمكن تعطيل الدورة التلقائية والواجهة البرمجية من شاشة اللمس.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mini-list">
+      <div class="reveal"><h3>شبكة تحكم مستقلة</h3>شبكة WiFi خاصة بنظام التحكم ومحمية بكلمة مرور، منفصلة عن شبكة الزوّار.</div>
+      <div class="reveal" style="--d:.06s"><h3>رموز PIN شخصية</h3>يسجّل كل موظف دخوله برمز PIN، ويُسجَّل كل أمر باسم صاحبه.</div>
+      <div class="reveal" style="--d:.12s"><h3>شبكة محلية فقط</h3>يستخدم برنامج قاعدة البيانات مفتاح وصول، ولا يمكن الوصول إلى النظام من الإنترنت.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. بنية النظام -->
+<section class="section" id="architecture" data-spy aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="split section-head">
+      <div>
+        <span class="eyebrow reveal">كيف تترابط الأجزاء</span>
+        <h2 class="h2 reveal" id="arch-title">من وحدة PLC في كل مجموعة إلى كل شاشة.</h2>
+        <p class="lead reveal">وحدة تحكم صغيرة تتواصل مع جميع المجموعات في آن واحد، وتضبط توقيت الدورة التلقائية، وتقدّم شاشات الحاسوب والهاتف، وتستجيب لبرنامج قاعدة البيانات. ويبقى القرار الأخير لوحدات PLC.</p>
+      </div>
+      <figure class="figure reveal" style="--d:.08s">
+        <picture><source srcset="../assets/img/illustration-wireless-shelving-to-pc.webp" type="image/webp"><img src="../assets/img/illustration-wireless-shelving-to-pc.jpg" alt="رسم توضيحي: رفوف متحركة متصلة لاسلكياً بحاسوب وخادم" width="1800" height="1004" loading="lazy"></picture>
+        <figcaption>لا حاجة إلى كابلات جديدة مع خيار WiFi. رسم توضيحي.</figcaption>
+      </figure>
+    </div>
+    <ol class="flow reveal" aria-label="مسار الإشارة">
+      <li>مجموعة الرفوف</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li class="plc">PLC · منطق السلامة</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>بوابة Modbus</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>وحدة التحكم المركزية</li><li class="arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>الحاسوب · الهاتف · API</li>
+    </ol>
+    <figure class="figure arch-diagram reveal">
+      <button class="zoom" type="button">
+        <picture><source srcset="../assets/img/ui/architecture.webp" type="image/webp"><img src="../assets/img/ui/architecture.png" alt="مخطط النظام: في كل مجموعة شاشة لمس ومنطق السلامة في وحدة PLC وأزرار وحسّاسات ومرحّلات ومحرّكات، متصلة عبر بوابة ونقطة وصول WiFi بوحدة التحكم المركزية التي تخدم الحاسوب والهاتف وبرنامج قاعدة البيانات" width="1600" height="900" loading="lazy"></picture>
+      </button>
+      <figcaption>مخطط النظام: كل مجموعة وبوابتها، وشبكة التحكم، ووحدة التحكم المركزية. انقر للتكبير.</figcaption>
+    </figure>
+
+    <div class="subhead reveal"><h3>خيارات الاتصال</h3><span class="muted small">تكلفة تقديرية للأجهزة لأربع مجموعات</span></div>
+    <div class="cards3">
+      <article class="option reveal">
+        <span class="option__k">الخيار 1</span>
+        <h4>شبكة سلكية</h4>
+        <div class="option__price">~$530</div>
+        <div class="option__feat">المزايا الست كاملة</div>
+        <p>بوابة RS-485 إلى Ethernet في كل خزانة، وكابل شبكة إلى وحدة التحكم المركزية. وتتصل الحواسيب والهواتف عبر شبكة WiFi الخاصة بالمتحف.</p>
+        <dl><dt>القيود</dt><dd>الأكثر موثوقية، لكنه يتطلب تمديد كابلات بين الخزائن، وقد يحتاج الحفر في المبنى إلى موافقة.</dd></dl>
+      </article>
+      <article class="option option--rec reveal" style="--d:.06s">
+        <span class="option__badge">الخيار الموصى به</span>
+        <span class="option__k">الخيار 2</span>
+        <h4>WiFi</h4>
+        <div class="option__price">~$440</div>
+        <div class="option__feat">المزايا الست كاملة</div>
+        <p>بوابة RS-485 إلى WiFi في كل خزانة ونقطة وصول WiFi واحدة. وتتصل هواتف الموظفين وأجهزتهم اللوحية وحواسيبهم بشبكة التحكم.</p>
+        <dl><dt>القيود</dt><dd>لا كابلات جديدة. تُختبر قوة الإشارة لكل خزانة في اليوم الأول، وإذا ضعفت في إحدى المجموعات تُوصل بكابل.</dd></dl>
+      </article>
+      <article class="option reveal" style="--d:.12s">
+        <span class="option__k">الخيار 3</span>
+        <h4>Bluetooth مع هاتف أندرويد</h4>
+        <div class="option__price">~$160</div>
+        <div class="option__feat">المزايا 1 و2 و6 + الفتح والإيقاف من الهاتف</div>
+        <p>وحدة Bluetooth تسلسلية في كل خزانة، وتطبيق أندرويد على هاتف أو جهاز لوحي يتصل مباشرة بمجموعة واحدة.</p>
+        <dl><dt>القيود</dt><dd>مدى نحو 10 أمتار، وهاتف واحد لكل مجموعة في الوقت نفسه. لا شاشة على الحاسوب ولا واجهة برمجية، ولا تعمل الدورة التلقائية إلا والتطبيق مفتوح.</dd></dl>
+      </article>
+    </div>
+    <p class="fine">في وحدة PLC منفذ واحد شاغر، لذا تستخدم كل مجموعة خياراً واحداً لا خيارين معاً. وإذا كانت شاشات Delta الجديدة تدعم تمرير Ethernet إلى وحدة PLC، فيمكن الاستغناء عن البوابات. وكل مجموعة إضافية بعد الأربع تحتاج إلى بوابة واحدة (نحو 30 دولاراً).</p>
+
+    <div class="subhead reveal" style="margin-top:64px"><h3>أين يعمل برنامج التحكم</h3><span class="muted small">يجب أن يبقى قيد التشغيل</span></div>
+    <div class="boxes" style="margin-top:0">
+      <div class="box box--rec reveal"><h4>وحدة تحكم صغيرة داخل الخزانة</h4><span class="p">~$150</span><p>الخيار الموصى به: جهاز من فئة Raspberry Pi 5 في علبة على سكة DIN مع قرص SSD. بلا شاشة ولا لوحة مفاتيح، فلا يُطفأ خطأً، ويعمل على مزوّد الطاقة الاحتياطي للخزانة.</p></div>
+      <div class="box reveal" style="--d:.06s"><h4>حاسوب المتحف الحالي</h4><span class="p">$0</span><p>الأقل تكلفة، لكن كل وظائف التحكم عن بُعد تتوقف عند إطفاء ذلك الحاسوب أو إعادة تشغيله للتحديثات.</p></div>
+      <div class="box reveal" style="--d:.12s"><h4>حاسوب صغير جديد بنظام Windows</h4><span class="p">~$450</span><p>فقط إذا رغب المتحف في مكتب تحكم مخصّص بشاشة مستقلة.</p></div>
+    </div>
+    <p class="fine">إذا أُطفئت وحدة التحكم المركزية تبقى شاشات اللمس والأزرار عاملة؛ ولا يتوقف مؤقتاً إلا شاشات الحاسوب والهاتف والدورة التلقائية والواجهة البرمجية.</p>
+  </div>
+</section>
+
+<!-- 8. الواجهة البرمجية -->
+<section class="section section--paper" id="api" data-spy aria-labelledby="api-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">الواجهة البرمجية لبرنامج قاعدة البيانات</span>
+      <h2 class="h2 reveal" id="api-title">HTTP وJSON ببساطة، تتعامل معها أي لغة برمجة.</h2>
+      <p class="lead reveal">يستطيع برنامج قاعدة البيانات في المتحف فتح ممر أو إغلاقه أو إيقافه، وقراءة الحالة المباشرة، وتشغيل الدورة التلقائية. وتخضع أوامره لفحوص السلامة نفسها في وحدة PLC كغيرها من الأوامر.</p>
+    </div>
+    <div class="api-grid">
+      <div class="reveal">
+        <p class="base"><span>العنوان الأساسي</span><code dir="ltr">http://&lt;control-box&gt;:8080/api/v1</code><span>الترويسة</span><code dir="ltr">X-API-Key: &lt;your-key&gt;</code></p>
+        <table class="endpoints">
+          <thead><tr><th scope="col">الطلب</th><th scope="col">الغرض</th></tr></thead>
+          <tbody>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--post">POST</span><code>/aisles/command</code></td><td>فتح ممر أو إغلاقه أو إيقافه بحسب اسم المجموعة ورقم الممر</td></tr>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--get">GET</span><code>/groups</code></td><td>قائمة المجموعات وعدد الممرات في كل منها</td></tr>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--get">GET</span><code>/groups/{group}/status</code></td><td>الممر المفتوح، والعربات المتحركة واتجاهها، ومؤشرات الحسّاسات، ووضع التشغيل</td></tr>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--post">POST</span><code>/autocycle</code></td><td>تشغيل الدورة التلقائية: المجموعة، وممر البداية، والدقائق لكل ممر</td></tr>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--del">DELETE</span><code>/autocycle/{group}</code></td><td>إيقاف الدورة التلقائية</td></tr>
+            <tr><td dir="ltr" style="text-align:right"><span class="m m--get">GET</span><code>/events</code></td><td>سجلّ الحركات، مع التصفية بحسب التاريخ والمجموعة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code reveal" style="--d:.08s">
+        <div class="code__bar" role="tablist" aria-label="مثال برمجي">
+          <button class="code__tab" role="tab" id="ct-req" aria-selected="true" aria-controls="code-req">الطلب</button>
+          <button class="code__tab" role="tab" id="ct-202" aria-selected="false" aria-controls="code-202" tabindex="-1"><span dir="ltr">202</span> مقبول</button>
+          <button class="code__tab" role="tab" id="ct-409" aria-selected="false" aria-controls="code-409" tabindex="-1"><span dir="ltr">409</span> تعارض</button>
+          <button class="copy" type="button" data-done="تم النسخ"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="copy__label">نسخ</span></button>
+        </div>
+<pre id="code-req" role="tabpanel" aria-labelledby="ct-req" dir="ltr" tabindex="0"><span class="tok-h">POST</span> /api/v1/aisles/command
+<span class="tok-k">X-API-Key</span>: &lt;your-key&gt;
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"group"</span>: <span class="tok-s">"A"</span>,
+  <span class="tok-k">"aisle"</span>: <span class="tok-n">3</span>,
+  <span class="tok-k">"action"</span>: <span class="tok-s">"open"</span>
+}
+<span class="tok-c"># action: open | close | stop</span></pre>
+<pre id="code-202" role="tabpanel" aria-labelledby="ct-202" dir="ltr" tabindex="0" hidden><span class="status-line status-ok">HTTP/1.1 202 Accepted</span>
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"accepted"</span>: <span class="tok-n">true</span>,
+  <span class="tok-k">"commandId"</span>: <span class="tok-n">1042</span>
+}
+<span class="tok-c"># The PLC has accepted the request; follow progress</span>
+<span class="tok-c"># with GET /api/v1/groups/A/status</span></pre>
+<pre id="code-409" role="tabpanel" aria-labelledby="ct-409" dir="ltr" tabindex="0" hidden><span class="status-line status-no">HTTP/1.1 409 Conflict</span>
+<span class="tok-k">Content-Type</span>: application/json
+
+{
+  <span class="tok-k">"accepted"</span>: <span class="tok-n">false</span>,
+  <span class="tok-k">"reason"</span>: <span class="tok-s">"aisle_occupied"</span>
+}
+<span class="tok-c"># A sensor sees a person: the PLC refuses to move.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. الأجهزة -->
+<section class="section" id="hardware" data-spy aria-labelledby="hw-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">الأجهزة</span>
+      <h2 class="h2 reveal" id="hw-title">إضافات صغيرة، كلٌّ في مكانه الصحيح.</h2>
+      <p class="lead reveal">تبقى وحدات Delta DVP (طراز DVP-14SS2) ولوحات المرحّلات وشاشات Delta DOP مقاس 7 بوصات في أماكنها. ونضيف بوابة واحدة لكل خزانة، ونقطة وصول WiFi، ووحدة تحكم مركزية صغيرة.</p>
+    </div>
+    <div class="hw">
+      <figure class="figure reveal">
+        <picture><source srcset="../assets/img/control-cabinet-plc-wifi-gateway.webp" type="image/webp"><img src="../assets/img/control-cabinet-plc-wifi-gateway.jpg" alt="خزانة تحكم فيها وحدة PLC وبوابة WiFi على سكة DIN" width="1200" height="1200" loading="lazy"></picture>
+        <h3>داخل الخزانة</h3>
+        <p>تحتفظ وحدة PLC بمنطق السلامة، وتربطها بوابة RS-485 صغيرة على سكة DIN بشبكة التحكم.</p>
+        <figcaption>تصوّر توضيحي.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d:.06s">
+        <picture><source srcset="../assets/img/hmi-panel-on-shelving.webp" type="image/webp"><img src="../assets/img/hmi-panel-on-shelving.jpg" alt="لوحة لمس مع زرّي ضغط أخضر وأحمر مثبتة على طرف عربة رفوف" width="1800" height="1004" loading="lazy"></picture>
+        <h3>على الرفوف</h3>
+        <p>تحصل لوحة اللمس مقاس 7 بوصات على الواجهة الجديدة، ويعمل الزران الأحمر والأخضر كما في السابق مع تسجيل كل ضغطة.</p>
+        <figcaption>تصوّر توضيحي.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d:.12s">
+        <picture><source srcset="../assets/img/control-desk-overlooking-archive.webp" type="image/webp"><img src="../assets/img/control-desk-overlooking-archive.jpg" alt="حاسوب مكتبي يعرض برنامج التحكم، ويظهر الأرشيف خلف الزجاج" width="1800" height="1004" loading="lazy"></picture>
+        <h3>على المكتب</h3>
+        <p>يفتح أي حاسوب أو هاتف أندرويد أو جهاز لوحي متصل بشبكة التحكم شاشاتِ التحكم في المتصفح.</p>
+        <figcaption>تصوّر توضيحي.</figcaption>
+      </figure>
+    </div>
+    <ul class="hw-list">
+      <li class="reveal"><b>بوابة Modbus عبر WiFi</b>من RS-485 إلى WiFi، واحدة لكل مجموعة</li>
+      <li class="reveal"><b>نقطة وصول WiFi</b>لشبكة التحكم المستقلة</li>
+      <li class="reveal"><b>وحدة التحكم المركزية</b>من فئة Raspberry Pi 5، على سكة DIN، مع SSD</li>
+      <li class="reveal"><b>مزوّد طاقة احتياطي 650 VA</b>يُبقي وحدة التحكم عاملة</li>
+      <li class="reveal"><b>الكابلات</b>الكابلات والموصلات داخل الخزائن</li>
+    </ul>
+    <p class="fine">خيار WiFi لأربع مجموعات: نحو 440 دولاراً إجمالاً. يشتري المتحف الأجهزة مباشرة أو تُطلب بسعر التكلفة.</p>
+  </div>
+</section>
+
+<!-- 10. خطة التنفيذ -->
+<section class="section section--sand" id="plan" data-spy aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">خطة التنفيذ</span>
+      <h2 class="h2 reveal" id="plan-title">رحلة واحدة، واثنا عشر يوم عمل في الموقع.</h2>
+      <p class="lead reveal">يعمل مهندسان (PLC وشاشات اللمس، والبرمجيات) على المعدّات الحقيقية مباشرةً، ستة أيام في الأسبوع. وقبل السفر تُجهَّز قوالب الشاشات وأساس برنامج التحكم عن بُعد.</p>
+    </div>
+    <div class="timeline reveal" role="table" aria-label="خطة الأسبوعين">
+      <div class="tl-row tl-row--head" role="row">
+        <div class="tl-label" role="columnheader">حزمة العمل</div>
+        <div class="tl-grid" role="presentation"><span>قبل</span><span>D1</span><span>D2</span><span>D3</span><span>D4</span><span>D5</span><span>D6</span><span>D7</span><span>D8</span><span>D9</span><span>D10</span><span>D11</span><span>D12</span></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">التحضير عن بُعد<small>المهندس A يوم واحد · المهندس B أربعة أيام، قبل السفر</small></div>
+        <div class="tl-grid" role="cell" aria-label="قبل السفر"><i class="tl-bar tl-bar--prep" style="grid-column:1 / 2"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">نسخ احتياطي، خريطة المداخل والمخارج، اعتماد الواجهة<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="اليومان 1 و2"><i class="tl-bar tl-bar--ab" style="grid-column:2 / 4"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">منطق PLC وشاشات اللمس الجديدة<small>المهندس A</small></div>
+        <div class="tl-grid" role="cell" aria-label="الأيام 3 إلى 8"><i class="tl-bar tl-bar--a" style="grid-column:4 / 10"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">شاشات الويب، الدورة التلقائية، الواجهة البرمجية<small>المهندس B</small></div>
+        <div class="tl-grid" role="cell" aria-label="الأيام 2 إلى 8"><i class="tl-bar tl-bar--b" style="grid-column:3 / 10"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">التركيب واختبار جميع المجموعات<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="الأيام 9 إلى 11"><i class="tl-bar tl-bar--ab" style="grid-column:10 / 13"></i></div>
+      </div>
+      <div class="tl-row" role="row">
+        <div class="tl-label" role="rowheader">التدريب والتسليم<small>A + B</small></div>
+        <div class="tl-grid" role="cell" aria-label="اليوم 12"><i class="tl-bar tl-bar--final" style="grid-column:13 / 14"></i></div>
+      </div>
+      <div class="tl-legend" aria-hidden="true">
+        <span><i class="tl-bar--prep"></i>عن بُعد</span><span><i class="tl-bar--ab"></i>المهندسان معاً</span><span><i class="tl-bar--a"></i>المهندس A</span><span><i class="tl-bar--b"></i>المهندس B</span><span>D1–D12 = أيام العمل في النجف</span>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="reveal">
+        <h3>يمكن إنجاز العمل في أسبوعين إذا…</h3>
+        <ol class="conditions">
+          <li>أرسل المتحف قبل السفر ملفات برامج PLC وشاشات اللمس (أو أتاح جلسة عن بُعد إلى حاسوب محمول متصل بإحدى وحدات PLC)، وأكّد عدد المجموعات.</li>
+          <li>لم تكن برامج PLC وشاشات اللمس مقفلة بكلمة مرور؛ وإن كانت كذلك فتُضاف 3 إلى 5 أيام.</li>
+          <li>كانت وحدة التحكم المركزية والبوابات ونقطة وصول WiFi (أو الكابلات) في الموقع منذ اليوم الأول.</li>
+          <li>اعتُمد تصميم الشاشات الجديد بنهاية اليوم الثاني؛ وتُرحَّل أي تعديلات لاحقة إلى مرحلة ثانية.</li>
+          <li>أُتيح الدخول ستة أيام في الأسبوع، بما في ذلك المساء خارج أوقات الزيارة، مع موظف واحد من المتحف للاختبار.</li>
+        </ol>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <h3>بعد التسليم</h3>
+        <p class="muted">أسبوعان من التشغيل التجريبي مع دعم عن بُعد. ولالتزام الجدول الزمني يُقدَّم دليل استخدام سريع بالعربية والفارسية والإنجليزية بدلاً من دليل كامل، مع بقاء المزايا الست جميعها ضمن النطاق.</p>
+        <figure class="figure" style="margin-top:24px">
+          <picture><source srcset="../assets/img/archive-corridor-portrait-dark.webp" type="image/webp"><img src="../assets/img/archive-corridor-portrait-dark.jpg" alt="ممر أرشيف هادئ بضوء دافئ على الأرضية" width="1004" height="1800" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></picture>
+          <figcaption>تصوّر توضيحي.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. المخرجات والدعم والأسئلة -->
+<section class="section section--paper" id="deliverables" data-spy aria-labelledby="del-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">المخرجات والدعم</span>
+      <h2 class="h2 reveal" id="del-title">كل شيء يُسلَّم، ولا شيء مقفل.</h2>
+    </div>
+    <ul class="deliver">
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>الشيفرة المصدرية</b><span>لبرنامج التحكم وشاشات الويب والواجهة البرمجية.</span></div></li>
+      <li class="reveal" style="--d:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h4M7 13h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>برامج PLC وشاشات اللمس المحدَّثة</b><span>لكل مجموعة، مع نسخ احتياطية من البرامج الأصلية.</span></div></li>
+      <li class="reveal" style="--d:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>دليل الاستخدام السريع</b><span>بالعربية والفارسية والإنجليزية.</span></div></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>دليل الواجهة البرمجية</b><span>مع صفحة اختبار في المتصفح.</span></div></li>
+      <li class="reveal" style="--d:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>قائمة المداخل والمخارج</b><span>توثيق كل مدخل ومخرج في وحدات PLC.</span></div></li>
+      <li class="reveal" style="--d:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>نسخ احتياطية للبرامج</b><span>لجميع برامج PLC وشاشات اللمس وبرنامج التحكم.</span></div></li>
+    </ul>
+    <div class="support">
+      <div class="reveal"><b>أسبوعان</b>دعم خلال التشغيل التجريبي بعد التسليم، عن بُعد.</div>
+      <div class="reveal" style="--d:.06s"><b>3 أشهر</b>تصحيح أخطاء البرمجيات، عن بُعد.</div>
+      <div class="reveal" style="--d:.12s"><b>الربط الأول</b>المساعدة في ربط برنامج قاعدة البيانات في المتحف بالواجهة البرمجية.</div>
+    </div>
+
+    <div id="faq" data-spy>
+      <div class="section-head" style="margin-bottom:16px">
+        <span class="eyebrow reveal">الأسئلة الشائعة</span>
+        <h2 class="h2 reveal">أسئلة نتوقعها.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>هل نحتاج إلى وحدات PLC أو حسّاسات أو محرّكات جديدة؟</summary>
+          <div class="ans"><p>لا. نفترض أن حسّاسات الممرات وأزرار الضغط الحالية تعمل وموصولة بمداخل وحدات PLC، وأن المحرّكات والعربات والأجزاء الميكانيكية والأسلاك في حالة جيدة. وإذا تبيّن الحاجة إلى إصلاحات أو حسّاسات جديدة فيُقدَّم لها عرض منفصل.</p></div>
+        </details>
+        <details>
+          <summary>ماذا يحدث إذا تعطّل الحاسوب أو الشبكة؟</summary>
+          <div class="ans"><p>تستمر شاشات اللمس وأزرار الضغط بالعمل بشكل طبيعي، لأن منطق السلامة يعمل داخل كل وحدة PLC. ولا يتوقف مؤقتاً إلا شاشات الحاسوب والهاتف والدورة التلقائية والواجهة البرمجية إلى حين عودة الاتصال.</p></div>
+        </details>
+        <details>
+          <summary>هل يمكن لأحد أن يغلق ممراً على شخص من الهاتف أو من قاعدة البيانات؟</summary>
+          <div class="ans"><p>لا. كل أمر عن بُعد هو مجرد طلب، ولا تقبله وحدة PLC إلا إذا سمحت به حسّاسات الممرات وأقفال الأمان، وإلا فإنها تردّ مع ذكر السبب، مثل <code dir="ltr">aisle_occupied</code>.</p></div>
+        </details>
+        <details>
+          <summary>كم عدد مجموعات الرفوف المشمولة؟</summary>
+          <div class="ans"><p>نفترض وجود أربع مجموعات من A إلى D (في المجموعة A عشرة ممرات، وفي المجموعة D خمسة). ويُؤكَّد العدد قبل السفر؛ وكل مجموعة إضافية بعد الأربع تحتاج إلى بوابة واحدة بنحو 30 دولاراً.</p></div>
+        </details>
+        <details>
+          <summary>هل يمكن الوصول إلى النظام من الإنترنت؟</summary>
+          <div class="ans"><p>لا. يعمل كل شيء على الشبكة المحلية للمتحف، عبر شبكة WiFi مستقلة للتحكم ومحمية بكلمة مرور. ويسجّل الموظفون دخولهم برمز PIN، ويستخدم برنامج قاعدة البيانات مفتاح وصول.</p></div>
+        </details>
+        <details>
+          <summary>ما الذي يوفّره المتحف؟</summary>
+          <div class="ans"><p>التغذية الكهربائية ومكاناً لوحدة التحكم المركزية، والموافقة على شبكة WiFi مستقلة للتحكم (أو اتصال بالشبكة المحلية في الخيار السلكي)، وهاتف أندرويد أو جهازاً لوحياً واحداً على الأقل للموظفين، إضافة إلى برنامج قاعدة البيانات نفسه. ونحن نوفّر الواجهة البرمجية ودليلها والمساعدة في الربط الأول.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 12. التذييل -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#16233f" stroke="#c49a45" stroke-opacity=".45" stroke-width="2"/><g fill="#c49a45"><rect x="11" y="14" width="5" height="36" rx="1.5"/><rect x="19" y="14" width="5" height="36" rx="1.5"/><rect x="27" y="14" width="5" height="36" rx="1.5"/><rect x="42" y="14" width="5" height="36" rx="1.5"/><rect x="50" y="14" width="5" height="36" rx="1.5"/></g><circle cx="37" cy="32" r="2.4" fill="#f3e9d4"/></svg>
+          <span class="brand__text"><span class="brand__name">متحف النجف</span><span class="brand__sub">نظام التحكم بالرفوف المتحركة</span></span>
+        </a>
+        <p style="margin-top:18px;max-width:46ch">تحديث رفوف الأرشيف المتحركة كهربائياً في متحف النجف، بجوار مرقد الإمام علي (عليه السلام).</p>
+      </div>
+      <nav aria-label="روابط التذييل">
+        <h2>الأقسام</h2>
+        <ul>
+          <li><a href="#challenge">النهج</a></li><li><a href="#features">المزايا</a></li><li><a href="#interface">الواجهة</a></li><li><a href="#demo">العرض التفاعلي</a></li>
+          <li><a href="#safety">السلامة</a></li><li><a href="#architecture">بنية النظام</a></li><li><a href="#api">الواجهة البرمجية</a></li><li><a href="#hardware">الأجهزة</a></li>
+          <li><a href="#plan">الخطة</a></li><li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>التواصل</h2>
+        <p>ستُضاف بيانات التواصل الخاصة بالمشروع هنا.</p>
+        <div class="lang-switch">
+          <span aria-current="true" lang="ar">عربي</span>
+          <a href="../index.html#top" data-lang-link="../index.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>الصور تصوّرات توضيحية، وشاشات الواجهة تصاميم مبدئية.</span>
+      <span>يُذكر اسما Delta DVP وDelta DOP للإشارة إلى طرازَي الأجهزة المركّبة فقط.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="صورة مكبّرة">
+  <button class="lightbox__close" type="button" aria-label="إغلاق">&times;</button>
+  <figure><img src="data:," alt=""><figcaption></figcaption></figure>
+</dialog>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
